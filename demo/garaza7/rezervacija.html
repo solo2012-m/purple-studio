@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="sl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezervacija — Garaža 7 | Demo projekt</title>
+<meta name="description" content="Demo rezervacija termina v avtoservisu Garaža 7: storitev, vozilo, termin in povzetek. Brez resničnega pošiljanja.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1114">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F1114'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23F05A28' text-anchor='middle'%3EG7%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Preskoči na vsebino</a>
+
+<div class="demo-bar">
+  <span class="demo-dot" aria-hidden="true"></span>
+  <span>Demo projekt — Garaža 7 ni resnično podjetje.</span>
+  <a href="https://solopov.si" target="_blank" rel="noopener nofollow">Koncept: SOLO.POV</a>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Garaža 7, domov">
+      <span class="brand-mark" aria-hidden="true">G7</span>
+      <span class="brand-text"><strong>GARAŽA 7</strong><small>AVTOSERVIS · MARIBOR</small></span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="storitve.html">Storitve</a>
+      <a href="index.html#proces">Kako poteka</a>
+      <a href="galerija.html">Galerija</a>
+      <a href="rezervacija.html" aria-current="page">Rezervacija</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-note">Maribor · demo</span>
+      <a class="btn btn-sm" href="rezervacija.html">Rezerviraj termin <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Odpri meni"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav class="mobile-nav" aria-label="Mobilna navigacija">
+    <a href="storitve.html"><span>01</span> Storitve</a>
+    <a href="index.html#proces"><span>02</span> Kako poteka</a>
+    <a href="galerija.html"><span>03</span> Galerija</a>
+    <a href="rezervacija.html" aria-current="page"><span>04</span> Rezervacija</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a class="btn btn-lg btn-block" href="rezervacija.html">Rezerviraj termin <span aria-hidden="true">→</span></a>
+    <p>Demo projekt. Rezervacija ni resnična.</p>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <div class="crumbs"><a href="index.html">Domov</a><span>/</span><span>Rezervacija</span></div>
+      <p class="eyebrow">Rezervacija / Garaža 7</p>
+      <h1>Rezervirajte termin. <em>Brez zapletov.</em></h1>
+      <p class="page-hero-lead">Izberite storitev, vozilo in termin. Vse se zgodi v brskalniku — rezervacija ni resnična, termin pa ni zaseden.</p>
+      <div class="page-hero-actions">
+        <a class="btn btn-ghost btn-lg" href="storitve.html">Poglej storitve</a>
+      </div>
+    </div>
+    <aside class="page-hero-aside">
+      <span class="mono">Potek / 01—04</span>
+      <strong class="page-hero-stat">04</strong>
+      <p>Štirje koraki do demo povzetka. Brez CRM, plačil in resničnih rezervacij.</p>
+      <span class="aside-note">Podatki se ne shranjujejo</span>
+    </aside>
+  </div>
+</section>
+
+<section class="section booking-section">
+  <div class="wrap booking-layout">
+    <div class="booking-main">
+      <div class="booking-stepper" aria-label="Koraki rezervacije">
+        <div class="step-tab is-active" data-step-tab="1"><span>01</span>Storitev</div>
+        <div class="step-tab" data-step-tab="2"><span>02</span>Vozilo</div>
+        <div class="step-tab" data-step-tab="3"><span>03</span>Termin</div>
+        <div class="step-tab" data-step-tab="4"><span>04</span>Podatki</div>
+      </div>
+
+      <form id="bookingFlow" novalidate>
+        <section class="booking-panel is-active" data-step="1">
+          <h2>Kaj potrebuje vozilo?</h2>
+          <p>Izberite eno ali več storitev. Če izberete mobilni servis, se prikaže izbira območja. V demu se nobena izbira ne pošlje.</p>
+
+          <div class="choice-grid" id="bookingServices">
+            <label class="choice"><input type="checkbox" name="service" value="servis" data-label="Redni servis" data-min="89" data-max="149" data-duration="150"><span><b>Redni servis</b><small>od 89 € · 2—3 h</small></span></label>
+            <label class="choice"><input type="checkbox" name="service" value="zavore" data-label="Zavore in podvozje" data-min="69" data-max="119" data-duration="90"><span><b>Zavore in podvozje</b><small>od 69 € · 1—2 h</small></span></label>
+            <label class="choice"><input type="checkbox" name="service" value="diagnostika" data-label="Diagnostika in elektrika" data-min="39" data-max="79" data-duration="60"><span><b>Diagnostika in elektrika</b><small>od 39 € · 45—90 min</small></span></label>
+            <label class="choice"><input type="checkbox" name="service" value="vulkanizer" data-label="Vulkanizer" data-min="29" data-max="59" data-duration="45"><span><b>Vulkanizer</b><small>od 29 € · 30—60 min</small></span></label>
+            <label class="choice"><input type="checkbox" name="service" value="priprava" data-label="Priprava na pregled" data-min="49" data-max="89" data-duration="75"><span><b>Priprava na pregled</b><small>od 49 € · 60—90 min</small></span></label>
+            <label class="choice"><input type="checkbox" name="service" value="mobilni" data-label="Mobilni avtoservis" data-min="59" data-max="99" data-duration="75"><span><b>Mobilni avtoservis</b><small>od 59 € + območje · 45—90 min</small></span></label>
+          </div>
+
+          <div class="mobile-zone-panel" id="bookingMobileZone" hidden>
+            <label class="calc-label" for="bookingZone">Območje mobilnega servisa</label>
+            <select id="bookingZone">
+              <option value="0">Maribor center</option>
+              <option value="10">Maribor okolica</option>
+              <option value="20">Do 20 km</option>
+              <option value="35">Do 40 km</option>
+            </select>
+            <p>Demo: območje je samo prikaz. Poti, razpoložljivosti ekipe in drugih podatkov ne preverjamo.</p>
+          </div>
+
+          <p class="step-error" id="step1Error">Izberite vsaj eno storitev.</p>
+          <div class="booking-nav">
+            <span></span>
+            <button class="btn" type="button" data-next="2">Naprej: vozilo <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="booking-panel" data-step="2">
+          <h2>Katero vozilo?</h2>
+          <p>Osnovni podatki so dovolj za demo povzetek. Registrske tablice in osebnih dokumentov ne zbiramo.</p>
+
+          <div class="form-grid">
+            <div class="field field--full">
+              <label>Tip vozila</label>
+              <div class="choice-grid" id="vehicleTypeGrid">
+                <label class="choice"><input type="radio" name="vehicleType" value="Osebno" checked><span><b>Osebno</b><small>Osnovni osebni avtomobil</small></span></label>
+                <label class="choice"><input type="radio" name="vehicleType" value="SUV"><span><b>SUV</b><small>Višje vozilo</small></span></label>
+                <label class="choice"><input type="radio" name="vehicleType" value="Kombi"><span><b>Kombi</b><small>Večje vozilo</small></span></label>
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label>Gorivo</label>
+              <div class="choice-grid" id="fuelGrid">
+                <label class="choice"><input type="radio" name="fuel" value="Bencin" checked><span><b>Bencin</b></span></label>
+                <label class="choice"><input type="radio" name="fuel" value="Dizel"><span><b>Dizel</b></span></label>
+                <label class="choice"><input type="radio" name="fuel" value="Hibrid"><span><b>Hibrid</b></span></label>
+                <label class="choice"><input type="radio" name="fuel" value="Električni"><span><b>Električni</b></span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="vehicleYear">Letnik</label>
+              <select id="vehicleYear" required>
+                <option value="">Izberite letnik</option>
+                <option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+                <option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option>
+                <option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option>
+                <option>2011</option><option>2010</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vehicleModel">Model <span style="text-transform:none;letter-spacing:0">(neobvezno)</span></label>
+              <input id="vehicleModel" type="text" placeholder="npr. Golf, Octavia" autocomplete="off">
+            </div>
+          </div>
+
+          <p class="booking-note">Model ni obvezen. V demu ne zbiramo registracije, VIN številke ali drugih identifikatorjev.</p>
+          <p class="step-error" id="step2Error">Izberite letnik vozila.</p>
+          <div class="booking-nav">
+            <button class="booking-back" type="button" data-back="1">← Nazaj</button>
+            <button class="btn" type="button" data-next="3">Naprej: termin <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="booking-panel" data-step="3">
+          <h2>Kdaj vam ustreza?</h2>
+          <p>Izberite datum in uro. Vsi prikazani termini so demo; 09:00 in 14:00 sta označena kot zasedena za prikaz delovanja.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bookingDate">Datum</label>
+              <input id="bookingDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="bookingTimeLabel">Izbrana ura</label>
+              <input id="bookingTimeLabel" type="text" value="Ni izbrana" readonly>
+              <input id="bookingTime" type="hidden" value="">
+            </div>
+          </div>
+
+          <span class="calc-label" style="margin-top:18px">Termini</span>
+          <div class="time-grid" id="timeGrid">
+            <button class="time-slot" type="button" data-time="08:00">08:00</button>
+            <button class="time-slot" type="button" data-time="09:00" disabled>09:00</button>
+            <button class="time-slot" type="button" data-time="10:00">10:00</button>
+            <button class="time-slot" type="button" data-time="11:00">11:00</button>
+            <button class="time-slot" type="button" data-time="12:00">12:00</button>
+            <button class="time-slot" type="button" data-time="13:00">13:00</button>
+            <button class="time-slot" type="button" data-time="14:00" disabled>14:00</button>
+            <button class="time-slot" type="button" data-time="15:00">15:00</button>
+            <button class="time-slot" type="button" data-time="16:00">16:00</button>
+          </div>
+          <p class="booking-note">Demo: noben termin ni resnično rezerviran. Izbor lahko ponastavite kadarkoli.</p>
+          <p class="step-error" id="step3Error">Izberite datum in uro.</p>
+          <div class="booking-nav">
+            <button class="booking-back" type="button" data-back="2">← Nazaj</button>
+            <button class="btn" type="button" data-next="4">Naprej: podatki <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="booking-panel" data-step="4">
+          <h2>Še podatki za demo.</h2>
+          <p>Ime in telefon sta v demu samo za prikaz obrazca. Podatki se ne pošljejo, ne shranjujejo in ne uporabijo za kontakt.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bookingName">Ime</label>
+              <input id="bookingName" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="bookingPhone">Telefon</label>
+              <input id="bookingPhone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="field field--full">
+              <label for="bookingEmail">E-pošta <span style="text-transform:none;letter-spacing:0">(neobvezno)</span></label>
+              <input id="bookingEmail" type="email" autocomplete="email">
+            </div>
+            <div class="field field--full">
+              <label for="bookingNote">Opomba <span style="text-transform:none;letter-spacing:0">(neobvezno)</span></label>
+              <textarea id="bookingNote" rows="3" placeholder="Kaj naj še upoštevamo?"></textarea>
+            </div>
+          </div>
+
+          <label class="consent" style="margin-top:16px">
+            <input id="bookingConsent" type="checkbox" required>
+            <span>Razumem, da je to demo prikaz in da se rezervacija ne pošlje.</span>
+          </label>
+          <p class="step-error" id="step4Error">Vnesite ime, telefon in potrdite demo pogoj.</p>
+          <div class="booking-nav">
+            <button class="booking-back" type="button" data-back="3">← Nazaj</button>
+            <button class="btn" type="submit">Potrdi demo rezervacijo <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </form>
+
+      <div class="booking-confirm" id="bookingConfirm" hidden>
+        <span class="confirm-mark" aria-hidden="true">✓</span>
+        <h2>Demo rezervacija je pripravljena.</h2>
+        <p>To je demo — v pravi strani bi vaše naročilo prejel servis. Rezervacija ni bila poslana, termin ni bil zaseden in noben podatek ni bil shranjen. Spodaj je samo povzetek, ki bi ga sicer prejeli po potrditvi.</p>
+        <div class="confirm-ref"><span>REFERENCA</span><b id="confirmRef">G7-DEMO-0000</b></div>
+        <div class="summary-list" id="confirmSummary"></div>
+        <div class="confirm-actions">
+          <button class="btn" type="button" id="newBooking">Nova rezervacija <span aria-hidden="true">→</span></button>
+          <a class="btn btn-ghost" href="index.html">Nazaj na domov</a>
+        </div>
+        <p class="confirm-disclaimer">Demo prikaz. Brez CRM, plačil, e-pošte in resničnih rezervacij.</p>
+      </div>
+    </div>
+
+    <aside class="booking-summary" aria-label="Povzetek rezervacije">
+      <div class="summary-head"><span class="mono">Povzetek / demo</span><span id="summaryStatus">Korak 1 / 4</span></div>
+      <div class="summary-services" id="summaryServices"><p class="summary-empty">Še ni izbrane storitve.</p></div>
+      <div class="summary-total"><span class="mono">Orientacijsko</span><strong id="summaryTotal">—</strong></div>
+      <div class="summary-list">
+        <div class="summary-row"><span>Vozilo</span><span id="summaryVehicle">Ni izbrano</span></div>
+        <div class="summary-row"><span>Termin</span><span id="summaryDate">Ni izbran</span></div>
+        <div class="summary-row"><span>Trajanje</span><span id="summaryDuration">—</span></div>
+        <div class="summary-row"><span>Območje</span><span id="summaryZone">—</span></div>
+      </div>
+      <p class="summary-note">Demo povzetek. Rezervacija se ne pošlje; osebni podatki se ne shranjujejo.</p>
+      <button class="calc-reset" type="button" id="bookingReset" style="width:100%;margin-top:14px">Počisti demo</button>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Garaža 7, domov">
+          <span class="brand-mark" aria-hidden="true">G7</span>
+          <span class="brand-text"><strong>GARAŽA 7</strong><small>AVTOSERVIS · MARIBOR</small></span>
+        </a>
+        <div class="footer-wordmark">GARAŽA<span>7</span></div>
+        <p class="footer-note">Demo koncept avtoservisa. Garaža 7 ni resnično podjetje; stran prikazuje možnosti oblikovanja in interakcije.</p>
+      </div>
+      <div>
+        <h4>Navigacija</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="index.html#proces">Kako poteka</a></li>
+          <li><a href="galerija.html">Galerija</a></li>
+          <li><a href="rezervacija.html">Rezervacija</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Storitve</h4>
+        <ul>
+          <li><a href="storitve.html#mehanika">Mehanika</a></li>
+          <li><a href="storitve.html#elektrika">Elektrika</a></li>
+          <li><a href="storitve.html#vulkanizer">Vulkanizer</a></li>
+          <li><a href="storitve.html#mobilni-servis">Mobilni servis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><span>Maribor, Slovenija</span></li>
+          <li><span>Demo lokacija</span></li>
+          <li><span>Telefon ni aktiven</span></li>
+          <li><a href="rezervacija.html">Rezerviraj termin →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Garaža 7 · Demo projekt</span>
+      <span>Koncept in izvedba: <a href="https://solopov.si" target="_blank" rel="noopener nofollow">SOLO.POV</a></span>
+      <span>Vsebina je ilustrativna.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+</body>
+</html>

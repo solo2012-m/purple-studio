@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="sl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garaža 7 — Avtoservis v Mariboru | Demo projekt</title>
+<meta name="description" content="Demo spletna stran avtoservisa Garaža 7 v Mariboru. Prikaz koncepta, ki ga je pripravil SOLO.POV. Storitve, cene in termini so ilustrativni.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1114">
+<meta property="og:title" content="Garaža 7 — Avtoservis v Mariboru | Demo projekt">
+<meta property="og:description" content="Demo koncept avtoservisa: mehanika, elektrika, vulkanizer in priprava na tehnični pregled.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/engine-wide.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F1114'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23F05A28' text-anchor='middle'%3EG7%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/engine-detail.jpg" as="image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Preskoči na vsebino</a>
+
+<div class="demo-bar">
+  <span class="demo-dot" aria-hidden="true"></span>
+  <span>Demo projekt — Garaža 7 ni resnično podjetje.</span>
+  <a href="https://solopov.si" target="_blank" rel="noopener nofollow">Koncept: SOLO.POV</a>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Garaža 7, domov">
+      <span class="brand-mark" aria-hidden="true">G7</span>
+      <span class="brand-text"><strong>GARAŽA 7</strong><small>AVTOSERVIS · MARIBOR</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="storitve.html">Storitve</a>
+      <a href="#proces">Kako poteka</a>
+      <a href="galerija.html">Galerija</a>
+      <a href="rezervacija.html">Rezervacija</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="header-note">Maribor · demo</span>
+      <button class="btn btn-sm" type="button" data-open-booking>Rezerviraj termin <span aria-hidden="true">↗</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Odpri meni">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav class="mobile-nav" aria-label="Mobilna navigacija">
+    <a href="storitve.html"><span>01</span> Storitve</a>
+    <a href="#proces"><span>02</span> Kako poteka</a>
+    <a href="galerija.html"><span>03</span> Galerija</a>
+    <a href="rezervacija.html"><span>04</span> Rezervacija</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a class="btn btn-lg btn-block" href="rezervacija.html">Rezerviraj termin <span aria-hidden="true">→</span></a>
+    <p>Demo projekt. Rezervacija ni resnična.</p>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Avtoservis · Maribor · Demo projekt</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Servis,</span></span>
+        <span class="line"><span>kjer veste,</span></span>
+        <span class="line hero-title-accent"><span>kaj plačate.</span></span>
+      </h1>
+      <p class="hero-lead">Pregled, popravilo in redno vzdrževanje. Jasna ocena pred začetkom dela — brez presenečenj na računu.</p>
+      <div class="hero-actions">
+        <button class="btn btn-lg" type="button" data-open-booking>Rezerviraj termin <span class="btn-arrow" aria-hidden="true">→</span></button>
+        <a class="btn btn-ghost btn-lg" href="#storitve">Poglej storitve</a>
+      </div>
+      <div class="hero-meta" aria-label="Glavne storitve">
+        <div><span class="mono">01</span><b>Mehanika</b></div>
+        <div><span class="mono">02</span><b>Elektrika</b></div>
+        <div><span class="mono">03</span><b>Vulkanizer</b></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-wrap">
+        <img src="assets/img/engine-detail.jpg" alt="Makro detajl motorja v delavnici" width="1200" height="1080" fetchpriority="high">
+        <div class="hero-tint" aria-hidden="true"></div>
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-number" aria-hidden="true">07</div>
+        <div class="hero-tag hero-tag-top"><span class="live-dot" aria-hidden="true"></span> Delavnica · demo</div>
+        <div class="hero-tag hero-tag-bottom"><span class="mono">DIAGNOSTIKA</span><span>01—04</span></div>
+
+        <div class="work-order" aria-hidden="true">
+          <div class="wo-head"><span>DELOVNI NALOG</span><span>#G7-024</span></div>
+          <div class="wo-row"><span>Redni servis</span><span class="wo-check">✓</span></div>
+          <div class="wo-row"><span>Zavore</span><span class="wo-check">✓</span></div>
+          <div class="wo-row"><span>Diagnostika</span><span class="wo-pending">→</span></div>
+          <div class="wo-foot">DEMO PRIKAZ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>REDNI SERVIS</span><i></i><span>ZAVORE</span><i></i><span>DIAGNOSTIKA</span><i></i><span>GUME</span><i></i><span>PODVOZJE</span><i></i><span>PRIPRAVA NA PREGLED</span><i></i>
+      <span>REDNI SERVIS</span><i></i><span>ZAVORE</span><i></i><span>DIAGNOSTIKA</span><i></i><span>GUME</span><i></i><span>PODVOZJE</span><i></i><span>PRIPRAVA NA PREGLED</span><i></i>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="storitve">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal="up">01 / Storitve</p>
+        <h2 class="h2" data-reveal="up">Vse, kar vozilo potrebuje. <em>Na enem mestu.</em></h2>
+      </div>
+      <p class="section-lead" data-reveal="up">Od rednega servisa do iskanja napak. Vsak poseg se začne s pregledom in jasno oceno, ki jo potrdite pred začetkom dela.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service-card service-card--large" data-reveal="left">
+        <div class="sc-media">
+          <img src="assets/img/engine-wide.jpg" alt="Detajl motorja in jermenskega pogona" width="1400" height="1200" loading="lazy">
+          <span class="sc-stamp">01 / MEHANIKA</span>
+        </div>
+        <div class="sc-body">
+          <span class="sc-num">01</span>
+          <h3>Mehanika</h3>
+          <p>Redni servis, zavore, podvozje in popravila, ki jih potrdimo pred začetkom dela. Brez skritih postavk.</p>
+          <div class="sc-tags"><span>Redni servis</span><span>Zavore</span><span>Podvozje</span></div>
+          <a class="sc-link" href="storitve.html#mehanika">Poglej možnosti <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="service-card service-card--graphic" data-reveal="right">
+        <div class="sc-graphic sc-graphic--diag" aria-hidden="true">
+          <svg viewBox="0 0 400 180" role="img" aria-label="Graf diagnostike">
+            <path d="M0 126 H54 L72 92 L92 148 L112 38 L132 126 H188 L206 98 L226 138 L246 58 L266 126 H400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="112" cy="38" r="5" fill="currentColor"/>
+            <circle cx="246" cy="58" r="5" fill="currentColor"/>
+            <path d="M0 160 H400" stroke="currentColor" stroke-width="1" opacity=".25"/>
+            <path d="M0 30 H400" stroke="currentColor" stroke-width="1" opacity=".12"/>
+          </svg>
+          <span class="graphic-label">DIAGNOSTIKA / LIVE</span>
+        </div>
+        <div class="sc-body">
+          <span class="sc-num">02</span>
+          <h3>Elektrika</h3>
+          <p>Diagnostika, akumulatorji, senzorji in iskanje napak v električnem sistemu.</p>
+          <a class="sc-link" href="storitve.html#elektrika">Poglej možnosti <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="service-card service-card--graphic" data-reveal="up">
+        <div class="sc-graphic sc-graphic--tire" aria-hidden="true">
+          <svg viewBox="0 0 400 180" role="img" aria-label="Ilustracija pnevmatike">
+            <g fill="none" stroke="currentColor">
+              <circle cx="200" cy="90" r="72" stroke-width="2" stroke-dasharray="9 7" opacity=".7"/>
+              <circle cx="200" cy="90" r="54" stroke-width="1.4" opacity=".8"/>
+              <circle cx="200" cy="90" r="30" stroke-width="1.4" opacity=".55"/>
+              <circle cx="200" cy="90" r="9" stroke-width="2"/>
+              <path d="M200 18 V46 M200 134 V162 M128 90 H156 M244 90 H272" stroke-width="1.2" opacity=".45"/>
+              <path d="M149 39 L169 59 M231 121 L251 141 M251 39 L231 59 M169 121 L149 141" stroke-width="1.2" opacity=".45"/>
+            </g>
+          </svg>
+          <span class="graphic-label">SEZONA / 2026</span>
+        </div>
+        <div class="sc-body">
+          <span class="sc-num">03</span>
+          <h3>Vulkanizer</h3>
+          <p>Montaža, balansiranje in sezonska menjava pnevmatik. Termin po dogovoru.</p>
+          <a class="sc-link" href="storitve.html#vulkanizer">Poglej možnosti <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="service-card service-card--wide service-card--accent" data-reveal="up">
+        <div class="wide-graphic" aria-hidden="true">
+          <span class="wide-num">04</span>
+          <svg viewBox="0 0 260 180">
+            <g fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M18 38 H70 M84 38 H242 M18 78 H70 M84 78 H242 M18 118 H70 M84 118 H242 M18 158 H70 M84 158 H242" opacity=".35"/>
+              <path d="M52 32 L64 44 L84 20" stroke-width="2.4"/>
+              <path d="M52 72 L64 84 L84 60" stroke-width="2.4"/>
+              <path d="M52 112 L64 124 L84 100" stroke-width="2.4"/>
+              <path d="M52 152 L64 164 L84 140" stroke-width="2.4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="wide-body">
+          <span class="sc-num">04</span>
+          <h3>Priprava na tehnični pregled</h3>
+          <p>Pregled pred tehničnim pregledom in seznam potrebnih popravil. Da vas na pregledu ne preseneti nič.</p>
+          <a class="btn btn-dark btn-sm" href="rezervacija.html?service=priprava">Rezerviraj pregled <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="mobile-teaser" data-reveal="up">
+      <div>
+        <span class="mono">Novo / Mobilni avtoservis</span>
+        <h3>Servis pride k vam.</h3>
+        <p>Izhodna diagnostika, zamenjava akumulatorja in osnovni pregled vozila na vaši lokaciji.</p>
+      </div>
+      <a class="btn btn-ghost" href="storitve.html#mobilni-servis">Poglej mobilni servis <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section process" id="proces">
+  <div class="wrap process-grid">
+    <div class="process-sticky">
+      <p class="eyebrow">02 / Kako poteka obisk</p>
+      <h2 class="h2">Od <em>prvega klica</em> do prevzema.</h2>
+      <p class="process-copy">Jasen potek, brez ugibanja. V demo prikazu so koraki ilustrativni, vsak korak pa lahko preizkusite v rezervaciji.</p>
+      <button class="btn btn-ghost" type="button" data-open-booking>Rezerviraj termin <span aria-hidden="true">→</span></button>
+      <div class="process-progress" aria-hidden="true"><span></span></div>
+    </div>
+
+    <ol class="process-steps">
+      <li class="process-step is-active">
+        <span class="ps-num">01</span>
+        <h3>Poveste, kaj vas muči.</h3>
+        <p>Pokličete ali izpolnite demo obrazec. Opišete simptome in želen termin. V demu se nič ne pošlje.</p>
+      </li>
+      <li class="process-step">
+        <span class="ps-num">02</span>
+        <h3>Pregled in ocena.</h3>
+        <p>Vozilo pregledamo in pripravimo oceno obsega ter cene. V demo prikazu je to samo opis koraka.</p>
+      </li>
+      <li class="process-step">
+        <span class="ps-num">03</span>
+        <h3>Potrditev dela.</h3>
+        <p>Delo se začne šele, ko potrdite obseg in ceno. Brez presenečenj na računu.</p>
+      </li>
+      <li class="process-step">
+        <span class="ps-num">04</span>
+        <h3>Prevzem.</h3>
+        <p>Ko je vozilo pripravljeno, se dogovorimo za prevzem in razložimo, kaj je bilo opravljeno.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section gallery" id="galerija">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <p class="eyebrow" data-reveal="up">03 / Iz delavnice</p>
+        <h2 class="h2" data-reveal="up">Detajli, ki <em>povedo več.</em></h2>
+      </div>
+      <div class="gallery-controls" data-reveal="up">
+        <button class="gallery-btn" type="button" id="galleryPrev" aria-label="Prejšnja fotografija">←</button>
+        <span class="gallery-count"><b id="galleryCurrent">01</b> / 05</span>
+        <button class="gallery-btn" type="button" id="galleryNext" aria-label="Naslednja fotografija">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-rail" id="galleryRail" tabindex="0" aria-label="Galerija delavnice">
+    <article class="gallery-card">
+      <img src="assets/img/engine-wide.jpg" alt="Detajl motorja in jermenice" width="1400" height="1200" loading="lazy">
+      <div class="gallery-cap"><b>Motor / detajl</b><span>01 / MEHANIKA</span></div>
+    </article>
+    <article class="gallery-card">
+      <img src="assets/img/tools-clean.jpg" alt="Stena z orodjem v delavnici" width="1600" height="800" loading="lazy">
+      <div class="gallery-cap"><b>Orodje / delavnica</b><span>02 / PROSTOR</span></div>
+    </article>
+    <article class="gallery-card">
+      <img src="assets/img/workshop.jpg" alt="Vozila v delavnici pod umetno svetlobo" width="1400" height="1089" loading="lazy">
+      <div class="gallery-cap"><b>Delavnica / svetloba</b><span>03 / PROSTOR</span></div>
+    </article>
+    <article class="gallery-card">
+      <img src="assets/img/garage-detail.jpg" alt="Silhuete vozil v temni delavnici" width="1400" height="800" loading="lazy">
+      <div class="gallery-cap"><b>Vozila / priprava</b><span>04 / PRIPRAVA</span></div>
+    </article>
+    <article class="gallery-card">
+      <img src="assets/img/engine-detail.jpg" alt="Makro posnetek jermenskega pogona" width="1200" height="1080" loading="lazy">
+      <div class="gallery-cap"><b>Jermen / pogon</b><span>05 / DETAJL</span></div>
+    </article>
+  </div>
+  <div class="wrap"><p class="gallery-note">Ilustrativni prikaz. Fotografije so del demo koncepta in ne prikazujejo resničnih strank.</p></div>
+</section>
+
+<section class="cta" id="kontakt">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cta-inner">
+      <div>
+        <p class="eyebrow">04 / Rezervacija</p>
+        <h2>Rezervirajte termin.<br><em>Začnimo s pregledom.</em></h2>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-lg" type="button" data-open-booking>Rezerviraj termin <span aria-hidden="true">→</span></button>
+        <a class="cta-link" href="#vprasanja">Ali imate vprašanje? <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="cta-facts">
+      <div><span class="mono">PON—PET</span><b>08:00—17:00</b></div>
+      <div><span class="mono">SOB</span><b>08:00—12:00</b></div>
+      <div><span class="mono">LOKACIJA</span><b>Maribor · demo</b></div>
+      <div><span class="mono">TELEFON</span><b>Ni aktiven v demu</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="vprasanja">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow" data-reveal="up">05 / Vprašanja</p>
+      <h2 class="h2" data-reveal="up">Preden pridete.</h2>
+      <p class="section-lead" data-reveal="up">Kratki odgovori na pogosta vprašanja. Vse skupaj je del demo prikaza.</p>
+    </div>
+    <div class="faq-list" data-reveal="up">
+      <details class="faq-item" open>
+        <summary>Ali je Garaža 7 resnično podjetje?</summary>
+        <p>Ne. Garaža 7 je izmišljen demo brand, ustvarjen za prikaz spletne strani avtoservisa. Storitve, cene in termini so ilustrativni.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Ali potrebujem termin?</summary>
+        <p>Priporočamo rezervacijo, da si vzamemo dovolj časa. V tem demu rezervacija ni resnična in ne zasede termina.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Koliko časa traja servis?</summary>
+        <p>Odvisno od storitve in stanja vozila. Okviren čas dobite ob potrditvi termina. V demu so prikazani samo primeri.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Ali dobim predračun?</summary>
+        <p>Da. Obseg in ceno potrdimo pred začetkom dela. V demo prikazu je to del opisa, ne resnična poslovna obveznost.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Kaj naj prinesem?</summary>
+        <p>Prometno dovoljenje in servisno knjižico, če jo imate. V demu teh podatkov ne zbiramo in ne shranjujemo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Garaža 7, domov">
+          <span class="brand-mark" aria-hidden="true">G7</span>
+          <span class="brand-text"><strong>GARAŽA 7</strong><small>AVTOSERVIS · MARIBOR</small></span>
+        </a>
+        <div class="footer-wordmark">GARAŽA<span>7</span></div>
+        <p class="footer-note">Demo koncept avtoservisa. Garaža 7 ni resnično podjetje; stran prikazuje možnosti oblikovanja in interakcije.</p>
+      </div>
+      <div>
+        <h4>Navigacija</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="#proces">Kako poteka</a></li>
+          <li><a href="galerija.html">Galerija</a></li>
+          <li><a href="rezervacija.html">Rezervacija</a></li>
+          <li><a href="#vprasanja">Vprašanja</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Storitve</h4>
+        <ul>
+          <li><a href="storitve.html#mehanika">Mehanika</a></li>
+          <li><a href="storitve.html#elektrika">Elektrika</a></li>
+          <li><a href="storitve.html#vulkanizer">Vulkanizer</a></li>
+          <li><a href="storitve.html#mobilni-servis">Mobilni servis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><span>Maribor, Slovenija</span></li>
+          <li><span>Demo lokacija</span></li>
+          <li><span>Telefon ni aktiven</span></li>
+          <li><a href="rezervacija.html">Rezerviraj termin →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Garaža 7 · Demo projekt</span>
+      <span>Koncept in izvedba: <a href="https://solopov.si" target="_blank" rel="noopener nofollow">SOLO.POV</a></span>
+      <span>Vsebina je ilustrativna.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="booking-modal" id="bookingModal" hidden>
+  <div class="modal-backdrop" data-close-booking></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <button class="modal-close" type="button" data-close-booking aria-label="Zapri rezervacijo">×</button>
+
+    <div class="modal-head">
+      <p class="eyebrow">Demo rezervacija</p>
+      <h2 id="bookingTitle">Rezervirajte termin.</h2>
+      <p>Izberite storitev in termin. To je prikaz delovanja — rezervacija ne bo poslana.</p>
+    </div>
+
+    <form id="bookingForm" class="booking-form">
+      <div class="field">
+        <label for="bookingService">Storitev</label>
+        <select id="bookingService" required>
+          <option value="">Izberite storitev</option>
+          <option>Redni servis</option>
+          <option>Zavore in podvozje</option>
+          <option>Diagnostika in elektrika</option>
+          <option>Vulkanizer</option>
+          <option>Priprava na tehnični pregled</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="bookingDate">Datum</label>
+          <input id="bookingDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="bookingTime">Ura</label>
+          <select id="bookingTime" required>
+            <option value="">Izberite uro</option>
+            <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option>
+            <option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="bookingName">Ime</label>
+          <input id="bookingName" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="bookingPhone">Telefon</label>
+          <input id="bookingPhone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+      </div>
+      <label class="consent">
+        <input id="bookingConsent" type="checkbox" required>
+        <span>Razumem, da je to demo prikaz in da rezervacija ne bo poslana.</span>
+      </label>
+      <button class="btn btn-block" type="submit">Pošlji demo rezervacijo <span aria-hidden="true">→</span></button>
+      <p class="form-note">Brez omrežnih klicev. Podatki se ne shranjujejo.</p>
+    </form>
+
+    <a class="modal-full-link" href="rezervacija.html">Odpri celotno rezervacijo <span aria-hidden="true">→</span></a>
+
+    <div class="booking-success" id="bookingSuccess" hidden>
+      <span class="success-mark" aria-hidden="true">✓</span>
+      <h3>Demo rezervacija.</h3>
+      <p>To je demo — v pravi strani bi vaše naročilo prejel servis. Rezervacija ni bila poslana in termin ni bil zaseden.</p>
+      <button class="btn btn-ghost" type="button" id="bookingReset">Ponastavi demo</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

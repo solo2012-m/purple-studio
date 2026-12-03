@@ -129,8 +129,8 @@
       var host = p.host || (p.url ? p.url.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '');
       var tags = [t('s7.tag.site')].concat(p.tags || []);
       var card = '<a class="work-card" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">';
-      card += '<div class="work-frame"><div class="work-bar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="work-url">' + esc(host) + '</span></div>';
-      if (p.img) card += '<div class="work-shot"><img src="' + esc(p.img) + '" alt="' + esc(title) + '" width="1200" height="750" loading="lazy"></div>';
+      card += '<div class="work-frame"><div class="work-bar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="work-url">' + esc(host) + '</span>' + (p.demo ? '<span class="work-badge">DEMO</span>' : '') + '</div>';
+      if (p.img) card += '<div class="work-shot"><img src="' + esc(p.img) + '" alt="' + esc(title) + '" width="' + (p.imgW || 1200) + '" height="' + (p.imgH || 750) + '" loading="lazy"></div>';
       card += '</div><div class="work-body"><div class="work-head"><h3>' + esc(title) + '</h3><span class="work-arrow" aria-hidden="true">&#8599;</span></div>';
       if (sector) card += '<div class="work-field">' + esc(sector) + '</div>';
       if (task) card += '<p class="work-task">' + esc(task) + '</p>';

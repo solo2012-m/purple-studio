@@ -62,6 +62,21 @@ window.SOLO_CONFIG = {
       url: 'https://solopovamakeup.si/index.html',
       host: 'solopovamakeup.si',
       tags: ['SL · EN · RU']
+    },
+    {
+      title: { sl: 'Avtoservis (demo)', ru: 'Автосервис (демо)' },
+      sector: { sl: 'Demo projekt · avtoservis', ru: 'Демо-проект · автосервис' },
+      task: {
+        sl: 'Koncept spletne strani avtoservisa: storitve, galerija del in štiristopenjska rezervacija. Demo prikaz brez resničnih rezervacij in brez zbiranja podatkov.',
+        ru: 'Концепт сайта автосервиса: услуги, галерея работ и запись в четыре шага. Демо без реальных записей и без сбора данных.'
+      },
+      img: 'assets/img/works/avtoservis-demo-full.jpg',
+      imgW: 800,
+      imgH: 2000,
+      url: 'demo/garaza7/index.html',
+      host: 'demo · garaza7',
+      tags: ['Demo', 'SL'],
+      demo: true
     }
   ],
   submit: {

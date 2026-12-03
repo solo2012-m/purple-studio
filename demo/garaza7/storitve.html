@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="sl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storitve — Garaža 7 | Demo projekt</title>
+<meta name="description" content="Demo storitve avtoservisa Garaža 7: mehanika, elektrika, vulkanizer, priprava na pregled in mobilni avtoservis. Orientacijske cene in kalkulator.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1114">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F1114'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23F05A28' text-anchor='middle'%3EG7%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Preskoči na vsebino</a>
+
+<div class="demo-bar">
+  <span class="demo-dot" aria-hidden="true"></span>
+  <span>Demo projekt — Garaža 7 ni resnično podjetje.</span>
+  <a href="https://solopov.si" target="_blank" rel="noopener nofollow">Koncept: SOLO.POV</a>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Garaža 7, domov">
+      <span class="brand-mark" aria-hidden="true">G7</span>
+      <span class="brand-text"><strong>GARAŽA 7</strong><small>AVTOSERVIS · MARIBOR</small></span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="storitve.html" aria-current="page">Storitve</a>
+      <a href="index.html#proces">Kako poteka</a>
+      <a href="galerija.html">Galerija</a>
+      <a href="rezervacija.html">Rezervacija</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-note">Maribor · demo</span>
+      <a class="btn btn-sm" href="rezervacija.html">Rezerviraj termin <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Odpri meni"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav class="mobile-nav" aria-label="Mobilna navigacija">
+    <a href="storitve.html" aria-current="page"><span>01</span> Storitve</a>
+    <a href="index.html#proces"><span>02</span> Kako poteka</a>
+    <a href="galerija.html"><span>03</span> Galerija</a>
+    <a href="rezervacija.html"><span>04</span> Rezervacija</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a class="btn btn-lg btn-block" href="rezervacija.html">Rezerviraj termin <span aria-hidden="true">→</span></a>
+    <p>Demo projekt. Rezervacija ni resnična.</p>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <div class="crumbs"><a href="index.html">Domov</a><span>/</span><span>Storitve</span></div>
+      <p class="eyebrow">Storitve / Garaža 7</p>
+      <h1>Vse za vozilo. <em>Brez ugibanja.</em></h1>
+      <p class="page-hero-lead">Od rednega servisa do mobilne pomoči. Izberite storitev, poglejte orientacijski razpon in nadaljujte na demo rezervacijo.</p>
+      <div class="page-hero-actions">
+        <a class="btn btn-lg" href="rezervacija.html">Rezerviraj termin <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#kalkulator">Izračunaj okvirno ceno</a>
+      </div>
+    </div>
+    <aside class="page-hero-aside">
+      <span class="mono">Pregled / 01—06</span>
+      <strong class="page-hero-stat">06</strong>
+      <p>Šest storitev v enem demo konceptu, vključno z mobilnim servisom na vaši lokaciji.</p>
+      <span class="aside-note">Cene so orientacijske / demo</span>
+    </aside>
+  </div>
+</section>
+
+<section class="section catalog-section" id="katalog">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal="up">01 / Katalog storitev</p>
+        <h2 class="h2" data-reveal="up">Izberite, kar <em>potrebujete.</em></h2>
+      </div>
+      <p class="section-lead" data-reveal="up">Katalog je razdeljen po sklopih. Cene so orientacijske in veljajo za demo; končni obseg se potrdi po pregledu vozila.</p>
+    </div>
+
+    <div class="catalog-toolbar" data-reveal="up">
+      <div class="filter-list" role="group" aria-label="Filtri storitev">
+        <button class="filter-btn is-active" type="button" data-filter="vse">Vse</button>
+        <button class="filter-btn" type="button" data-filter="mehanika">Mehanika</button>
+        <button class="filter-btn" type="button" data-filter="elektrika">Elektrika</button>
+        <button class="filter-btn" type="button" data-filter="vulkanizer">Vulkanizer</button>
+        <button class="filter-btn" type="button" data-filter="priprava">Priprava</button>
+        <button class="filter-btn" type="button" data-filter="mobilni">Mobilni servis</button>
+      </div>
+      <span class="filter-count" id="catalogCount">6 storitev</span>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid">
+      <article class="catalog-card" data-category="mehanika" id="mehanika" data-reveal="left">
+        <div class="catalog-card-head"><span class="catalog-num">01</span><span class="catalog-cat">Mehanika</span></div>
+        <h3>Redni servis</h3>
+        <p>Olje, filtri in pregled ključnih sklopov. Primerno za redno vzdrževanje in vozila z znano zgodovino.</p>
+        <ul class="catalog-features">
+          <li>Zamenjava olja in filtrov</li>
+          <li>Pregled 30 točk</li>
+          <li>Kratko poročilo o stanju</li>
+        </ul>
+        <div class="catalog-meta">
+          <div class="catalog-price"><strong>od 89 €</strong><small>orientacijsko</small></div>
+          <span class="catalog-duration">2—3 h</span>
+        </div>
+        <div class="catalog-actions">
+          <button class="btn btn-sm js-add-service" type="button" data-service="servis">Dodaj v izračun</button>
+          <a class="btn btn-ghost btn-sm" href="rezervacija.html?service=servis">Rezerviraj</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="mehanika" id="zavore" data-reveal="right">
+        <div class="catalog-card-head"><span class="catalog-num">02</span><span class="catalog-cat">Mehanika</span></div>
+        <h3>Zavore in podvozje</h3>
+        <p>Pregled zavornega sistema, vzmetenja in osnovnih komponent podvozja. S predlogom nadaljnjih korakov.</p>
+        <ul class="catalog-features">
+          <li>Pregled zavornih ploščic in diskov</li>
+          <li>Pregled amortizerjev</li>
+          <li>Posvet o potrebnih delih</li>
+        </ul>
+        <div class="catalog-meta">
+          <div class="catalog-price"><strong>od 69 €</strong><small>orientacijsko</small></div>
+          <span class="catalog-duration">1—2 h</span>
+        </div>
+        <div class="catalog-actions">
+          <button class="btn btn-sm js-add-service" type="button" data-service="zavore">Dodaj v izračun</button>
+          <a class="btn btn-ghost btn-sm" href="rezervacija.html?service=zavore">Rezerviraj</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="elektrika" id="elektrika" data-reveal="left">
+        <div class="catalog-card-head"><span class="catalog-num">03</span><span class="catalog-cat">Elektrika</span></div>
+        <h3>Diagnostika in elektrika</h3>
+        <p>Iskanje napak, branje diagnostičnih kod in pregled osnovnih električnih komponent.</p>
+        <ul class="catalog-features">
+          <li>Branje napak</li>
+          <li>Preverjanje akumulatorja</li>
+          <li>Osnovni test senzorjev</li>
+        </ul>
+        <div class="catalog-meta">
+          <div class="catalog-price"><strong>od 39 €</strong><small>orientacijsko</small></div>
+          <span class="catalog-duration">45—90 min</span>
+        </div>
+        <div class="catalog-actions">
+          <button class="btn btn-sm js-add-service" type="button" data-service="diagnostika">Dodaj v izračun</button>
+          <a class="btn btn-ghost btn-sm" href="rezervacija.html?service=diagnostika">Rezerviraj</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="vulkanizer" id="vulkanizer" data-reveal="right">
+        <div class="catalog-card-head"><span class="catalog-num">04</span><span class="catalog-cat">Vulkanizer</span></div>
+        <h3>Vulkanizer</h3>
+        <p>Montaža, balansiranje in sezonska menjava pnevmatik. Termin po dogovoru, brez čakanja na vrsto.</p>
+        <ul class="catalog-features">
+          <li>Montaža in balansiranje</li>
+          <li>Sezonska menjava</li>
+          <li>Pregled tlaka</li>
+        </ul>
+        <div class="catalog-meta">
+          <div class="catalog-price"><strong>od 29 €</strong><small>orientacijsko</small></div>
+          <span class="catalog-duration">30—60 min</span>
+        </div>
+        <div class="catalog-actions">
+          <button class="btn btn-sm js-add-service" type="button" data-service="vulkanizer">Dodaj v izračun</button>
+          <a class="btn btn-ghost btn-sm" href="rezervacija.html?service=vulkanizer">Rezerviraj</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="priprava" id="priprava" data-reveal="left">
+        <div class="catalog-card-head"><span class="catalog-num">05</span><span class="catalog-cat">Priprava</span></div>
+        <h3>Priprava na tehnični pregled</h3>
+        <p>Pregled ključnih sklopov pred tehničnim pregledom in seznam pripomb, ki jih lahko odpravite vnaprej.</p>
+        <ul class="catalog-features">
+          <li>Pregled luči in zavor</li>
+          <li>Pregled ključnih sklopov</li>
+          <li>Seznam pripomb in ocena</li>
+        </ul>
+        <div class="catalog-meta">
+          <div class="catalog-price"><strong>od 49 €</strong><small>orientacijsko</small></div>
+          <span class="catalog-duration">60—90 min</span>
+        </div>
+        <div class="catalog-actions">
+          <button class="btn btn-sm js-add-service" type="button" data-service="priprava">Dodaj v izračun</button>
+          <a class="btn btn-ghost btn-sm" href="rezervacija.html?service=priprava">Rezerviraj</a>
+        </div>
+      </article>
+
+      <article class="catalog-card catalog-card--mobile" data-category="mobilni" id="mobilni-servis-card" data-reveal="right">
+        <div class="catalog-card-head"><span class="catalog-num">06</span><span class="catalog-cat">Na vaši lokaciji</span></div>
+        <h3>Mobilni avtoservis</h3>
+        <p>Osnovna diagnoza, zamenjava akumulatorja in pregled vozila na vaši lokaciji. Primerno za manjše posege in prvo oceno.</p>
+        <ul class="catalog-features">
+          <li>Izhodna diagnostika</li>
+          <li>Zamenjava akumulatorja</li>
+          <li>Osnovni pregled vozila</li>
+        </ul>
+        <div class="catalog-meta">
+          <div class="catalog-price"><strong>od 59 €</strong><small>+ območje / orientacijsko</small></div>
+          <span class="catalog-duration">45—90 min</span>
+        </div>
+        <div class="catalog-actions">
+          <button class="btn btn-sm js-add-service" type="button" data-service="mobilni">Dodaj v izračun</button>
+          <a class="btn btn-ghost btn-sm" href="rezervacija.html?service=mobilni">Rezerviraj</a>
+        </div>
+      </article>
+    </div>
+    <p class="catalog-note">Demo cenik: cene so orientacijske, brez DDV in ne predstavljajo zavezujoče ponudbe.</p>
+  </div>
+</section>
+
+<section class="section calc-section" id="kalkulator">
+  <div class="wrap calc-grid">
+    <div class="calc-copy">
+      <p class="eyebrow" data-reveal="up">02 / Kalkulator</p>
+      <h2 class="h2" data-reveal="up">Okvirna cena. <em>Pred obiskom.</em></h2>
+      <p data-reveal="up">Izberite storitve in tip vozila. Kalkulator pokaže orientacijski razpon, ki ga v demo prikazu ne pošiljamo nikamor. Končna cena se vedno potrdi po pregledu.</p>
+      <span class="calc-note" data-reveal="up">Demo kalkulator / brez CRM</span>
+    </div>
+
+    <div class="calc-card" data-reveal="right">
+      <span class="calc-label">Tip vozila</span>
+      <div class="segmented" id="calcVehicle" role="group" aria-label="Tip vozila">
+        <button class="is-active" type="button" data-vehicle="os" data-multiplier="1">Osebno</button>
+        <button type="button" data-vehicle="suv" data-multiplier="1.15">SUV</button>
+        <button type="button" data-vehicle="kombi" data-multiplier="1.3">Kombi</button>
+      </div>
+
+      <div class="calc-checks" id="calcChecks">
+        <label class="calc-check"><input type="checkbox" value="servis" data-min="89" data-max="149" data-label="Redni servis" data-duration="150"><span><b>Redni servis</b><small>od 89 € / 2—3 h</small></span></label>
+        <label class="calc-check"><input type="checkbox" value="zavore" data-min="69" data-max="119" data-label="Zavore in podvozje" data-duration="90"><span><b>Zavore in podvozje</b><small>od 69 € / 1—2 h</small></span></label>
+        <label class="calc-check"><input type="checkbox" value="diagnostika" data-min="39" data-max="79" data-label="Diagnostika" data-duration="60"><span><b>Diagnostika</b><small>od 39 € / 45—90 min</small></span></label>
+        <label class="calc-check"><input type="checkbox" value="vulkanizer" data-min="29" data-max="59" data-label="Vulkanizer" data-duration="45"><span><b>Vulkanizer</b><small>od 29 € / 30—60 min</small></span></label>
+        <label class="calc-check"><input type="checkbox" value="priprava" data-min="49" data-max="89" data-label="Priprava na pregled" data-duration="75"><span><b>Priprava na pregled</b><small>od 49 € / 60—90 min</small></span></label>
+        <label class="calc-check"><input type="checkbox" value="mobilni" data-min="59" data-max="99" data-label="Mobilni servis" data-duration="75"><span><b>Mobilni servis</b><small>od 59 € / + območje</small></span></label>
+      </div>
+
+      <div class="calc-mobile" id="calcMobile" hidden>
+        <label class="calc-label" for="calcZone">Območje mobilnega servisa</label>
+        <select id="calcZone">
+          <option value="0" data-extra="0">Maribor center</option>
+          <option value="10" data-extra="10">Maribor okolica</option>
+          <option value="20" data-extra="20">Do 20 km</option>
+          <option value="35" data-extra="35">Do 40 km</option>
+        </select>
+      </div>
+
+      <div class="calc-total" aria-live="polite">
+        <span class="mono">Orientacijski razpon</span>
+        <strong id="calcTotal">0 €</strong>
+        <small id="calcHint">Izberite vsaj eno storitev.</small>
+      </div>
+
+      <div class="calc-actions">
+        <a class="btn" id="calcBook" href="rezervacija.html?from=calculator">Nadaljuj na rezervacijo <span aria-hidden="true">→</span></a>
+        <button class="calc-reset" type="button" id="calcReset">Počisti izbor</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section mobile-service-section" id="mobilni-servis">
+  <div class="wrap mobile-service-grid">
+    <div>
+      <p class="eyebrow" data-reveal="up">03 / Mobilni avtoservis</p>
+      <h2 class="h2" data-reveal="up">Servis pride <em>k vam.</em></h2>
+      <p class="mobile-service-lead" data-reveal="up">Za manjše posege ni vedno treba v delavnico. Mobilni servis pokriva osnovno diagnostiko, zamenjavo akumulatorja in prvi pregled vozila na vaši lokaciji.</p>
+      <ul class="mobile-list" data-reveal="up">
+        <li><span class="mono">01</span><div><h3>Izhodna diagnostika</h3><p>Branje osnovnih napak in pogovor o simptomih, preden se odločite za večji poseg.</p></div></li>
+        <li><span class="mono">02</span><div><h3>Zamenjava akumulatorja</h3><p>Preverjanje stanja in zamenjava akumulatorja na lokaciji, če je to izvedljivo brez dvigala.</p></div></li>
+        <li><span class="mono">03</span><div><h3>Osnovni pregled vozila</h3><p>Hitri pregled ključnih točk in jasen predlog, kdaj je potreben obisk delavnice.</p></div></li>
+      </ul>
+    </div>
+
+    <aside class="mobile-zone-card" data-reveal="right">
+      <span class="mono">Pokrivanje / demo</span>
+      <h3>Izberite območje.</h3>
+      <label class="calc-label" for="mobileZoneSelect" style="color:#A9A398">Območje storitve</label>
+      <select id="mobileZoneSelect">
+        <option value="0">Maribor center</option>
+        <option value="10">Maribor okolica</option>
+        <option value="20">Do 20 km</option>
+        <option value="35">Do 40 km</option>
+      </select>
+      <div class="zone-chips" aria-hidden="true"><span>Maribor</span><span>Okolica</span><span>Do 20 km</span><span>Do 40 km</span></div>
+      <p>V demu ne izračunamo poti, ne preverjamo razpoložljivosti ekipe in ne pošiljamo nobene zahteve. Izbor območja je samo prikaz.</p>
+      <a class="btn" id="mobileZoneCta" href="rezervacija.html?service=mobilni&zone=0">Rezerviraj mobilni servis <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</section>
+
+<section class="page-cta">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Naslednji korak</p>
+      <h2>Izberite storitev. <em>Midva se dogovoriva za termin.</em></h2>
+      <p>Demo rezervacija je dolga štiri korake in ne pošlje nobene zahteve.</p>
+    </div>
+    <a class="btn btn-lg" href="rezervacija.html">Rezerviraj termin <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Garaža 7, domov">
+          <span class="brand-mark" aria-hidden="true">G7</span>
+          <span class="brand-text"><strong>GARAŽA 7</strong><small>AVTOSERVIS · MARIBOR</small></span>
+        </a>
+        <div class="footer-wordmark">GARAŽA<span>7</span></div>
+        <p class="footer-note">Demo koncept avtoservisa. Garaža 7 ni resnično podjetje; stran prikazuje možnosti oblikovanja in interakcije.</p>
+      </div>
+      <div>
+        <h4>Navigacija</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="index.html#proces">Kako poteka</a></li>
+          <li><a href="galerija.html">Galerija</a></li>
+          <li><a href="rezervacija.html">Rezervacija</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Storitve</h4>
+        <ul>
+          <li><a href="storitve.html#mehanika">Mehanika</a></li>
+          <li><a href="storitve.html#elektrika">Elektrika</a></li>
+          <li><a href="storitve.html#vulkanizer">Vulkanizer</a></li>
+          <li><a href="storitve.html#mobilni-servis">Mobilni servis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><span>Maribor, Slovenija</span></li>
+          <li><span>Demo lokacija</span></li>
+          <li><span>Telefon ni aktiven</span></li>
+          <li><a href="rezervacija.html">Rezerviraj termin →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Garaža 7 · Demo projekt</span>
+      <span>Koncept in izvedba: <a href="https://solopov.si" target="_blank" rel="noopener nofollow">SOLO.POV</a></span>
+      <span>Vsebina je ilustrativna.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+</body>
+</html>
