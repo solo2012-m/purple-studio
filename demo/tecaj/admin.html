@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pregled avtorice — Ličenje za vsak dan (demo)</title>
+<meta name="description" content="Demo administracije tečaja: prodaje, učenci in dostopi.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261205-tecaji">
+<link rel="stylesheet" href="assets/demo.css?v=20261205-tecaji">
+</head>
+<body>
+<div class="demo-bar">Demo platforme za spletni tečaj · vsebina je izmišljena · <a href="/pages/spletni-tecaji.html">Nazaj na Spletni tečaji</a></div>
+<header><div class="wrap tc-nav">
+  <a class="tc-brand" href="index.html"><span class="tc-mark">TK</span> Tina Kovač</a>
+  <span class="sp"></span>
+  <a class="navlink hide-m" href="portal.html">Pogled učenke</a>
+  <a class="navlink" href="index.html">Stran tečaja</a>
+</div></header>
+
+<main class="wrap" style="padding-bottom:60px">
+  <div class="tc-portal-head">
+    <div>
+      <span class="eyebrow">Pregled avtorice</span>
+      <h1>Vaš tečaj v enem pogledu</h1>
+      <p>Prodaje, učenci in dostopi — brez tabele in brez ročnega pošiljanja gesel.</p>
+    </div>
+    <a class="btn ghost" href="#" onclick="return false">Izvozi CSV</a>
+  </div>
+
+  <div class="tc-kpis">
+    <div class="tc-kpi"><span>Prodaje (30 dni)</span><b>6</b></div>
+    <div class="tc-kpi"><span>Prihodek</span><b>894 €</b></div>
+    <div class="tc-kpi"><span>Aktivni učenci</span><b>4</b></div>
+    <div class="tc-kpi"><span>Povprečna predelava</span><b>58 %</b></div>
+  </div>
+
+  <section class="tc-panel" style="padding:8px 8px 4px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 12px 6px;gap:12px;flex-wrap:wrap">
+      <h3 style="margin:0">Učenci</h3>
+      <span style="font-size:13px;color:var(--muted)">Prikazanih 6 od 6 (demo)</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="tc-table">
+        <thead><tr><th>Ime</th><th>E-pošta</th><th>Dostop od</th><th>Napredek</th><th>Status</th></tr></thead>
+        <tbody>
+      <tr><td>Ana Novak</td><td>ana.novak@primer.si</td><td>5. 12. 2026</td><td>1 / 12</td><td><span class="tc-pill ok">Aktivno</span></td></tr>
+      <tr><td>Maja Horvat</td><td>maja.horvat@primer.si</td><td>3. 12. 2026</td><td>9 / 12</td><td><span class="tc-pill ok">Aktivno</span></td></tr>
+      <tr><td>Eva Zupan</td><td>eva.zupan@primer.si</td><td>28. 11. 2026</td><td>12 / 12</td><td><span class="tc-pill ok">Zaključeno</span></td></tr>
+      <tr><td>Nina Krajnc</td><td>nina.krajnc@primer.si</td><td>24. 11. 2026</td><td>4 / 12</td><td><span class="tc-pill ok">Aktivno</span></td></tr>
+      <tr><td>Sara Vidmar</td><td>sara.vidmar@primer.si</td><td>19. 11. 2026</td><td>0 / 12</td><td><span class="tc-pill warn">Dostop poteče</span></td></tr>
+      <tr><td>Petra Zajc</td><td>petra.zajc@primer.si</td><td>12. 11. 2026</td><td>12 / 12</td><td><span class="tc-pill ok">Zaključeno</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tc-learn" style="grid-template-columns:1fr 1fr;margin-top:26px">
+    <div class="card"><div class="ico">€</div><h3>Zadnje prodaje</h3><p>5. 12. — Ana Novak, 149 € · 3. 12. — Maja Horvat, 149 € · 28. 11. — Eva Zupan, 149 €</p></div>
+    <div class="card"><div class="ico">↻</div><h3>Kaj bi naredili v pravi izvedbi</h3><p>Dostop se odpre samodejno po plačilu, opomnik pred iztekom pa se pošlje 7 dni prej. Tu je prikaz, gumbi niso aktivni.</p></div>
+  </section>
+</main>
+<footer class="tc-foot"><div class="wrap">
+  <span>Demo platforme za spletni tečaj · SOLO.POV</span>
+  <span>Učenci, prodaje in zneski so izmišljeni.</span>
+  <a href="portal.html" style="color:var(--accent)">Pogled učenke →</a>
+</div></footer>
+<script src="assets/demo.js?v=20261205-tecaji"></script>
+</body>
+</html>

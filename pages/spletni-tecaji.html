@@ -54,6 +54,19 @@
 .tc-extra a,.tc-extra p{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px;text-decoration:none}
 .tc-extra a:hover{color:var(--accent)}
 .tc-pay{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;color:var(--ink);font-size:15.5px}
+.tc-demo{margin-top:28px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.tc-demo ul{margin:0;padding:0;list-style:none}
+.tc-demo li{position:relative;padding-left:24px;color:var(--muted);font-size:14.8px;line-height:1.6;margin-bottom:8px}
+.tc-demo li:before{content:"\2713";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+.tc-demo-shot{border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,#15130a,#0b0b0d 55%,#141416);padding:18px}
+.tc-demo-bar{display:flex;gap:6px;margin-bottom:14px}
+.tc-demo-bar i{width:8px;height:8px;border-radius:50%;background:#3a3a3f;display:block}
+.tc-demo-line{height:7px;border-radius:6px;background:rgba(255,255,255,.10);margin-bottom:8px}
+.tc-demo-line.w70{width:70%}
+.tc-demo-line.w45{width:45%}
+.tc-demo-line.acc{background:rgba(255,212,0,.55);width:32%}
+.tc-demo-play{margin-top:14px;height:74px;border-radius:9px;border:1px solid rgba(255,212,0,.35);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;gap:9px;color:var(--accent);font-size:13.5px}
+@media(max-width:940px){.tc-demo{grid-template-columns:1fr}.tc-demo-shot{order:-1}}
 .tc-form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:26px;max-width:720px}
 .tc-form label{display:block;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .tc-form .row{margin:0 0 16px}
@@ -212,6 +225,30 @@
       <a href="reklama-in-promocija.html"><span data-i18n="ext.i4">Oglaševanje tečaja (Meta, Google) — po dogovoru</span><span aria-hidden="true">&#8594;</span></a>
     </div>
     <p class="tc-pay" data-i18n="pay.line">50 % ob začetku dela, 50 % po preizkusu in predaji.</p>
+  </div>
+</section>
+
+<section class="tc-sect" id="demo">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="demo.title">Poglejte, kako izgleda portal</h2>
+    <p class="lead" data-i18n="demo.lead">Pripravili smo demo tečaja: prodajna stran, plačilo, vstop v portal, učna lekcija in pregled avtorice. Vsebina je izmišljena in služi prikazu delovanja.</p>
+    <div class="tc-demo">
+      <ul>
+        <li data-i18n="demo.b1">Prodajna stran tečaja z učnim načrtom in ceno</li>
+        <li data-i18n="demo.b2">Plačilo s kartico in samodejni dostop po e-pošti</li>
+        <li data-i18n="demo.b3">Zaprt portal: lekcije, video, napredek in gradiva</li>
+        <li data-i18n="demo.b4">Pregled avtorice: prodaje, učenci in dostopi</li>
+      </ul>
+      <div class="tc-demo-shot" aria-hidden="true">
+        <div class="tc-demo-bar"><i></i><i></i><i></i></div>
+        <div class="tc-demo-line w70"></div>
+        <div class="tc-demo-line acc"></div>
+        <div class="tc-demo-line"></div>
+        <div class="tc-demo-line w45"></div>
+        <div class="tc-demo-play">▶ <span data-i18n="demo.player">Predogled lekcije</span></div>
+      </div>
+    </div>
+    <p style="margin-top:20px"><a class="btn" href="../demo/tecaj/" target="_blank" rel="noopener" data-i18n="demo.btn">Odpri demo tečaja</a></p>
   </div>
 </section>
 
