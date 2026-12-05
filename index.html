@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261122-motion">
+<link rel="stylesheet" href="assets/style.css?v=20261205-tecaji">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Solo.Pov">
 <meta property="og:title" content="SOLO.POV — spletne strani in AI">
@@ -49,6 +49,7 @@
 <script>(function(){try{var m=location.search.match(/[?&]lang=(sl|ru|en|de)(?:&|$)/);var s=null;try{s=localStorage.getItem('solo-lang');}catch(e){}var l=m?m[1]:(s||'sl');if(l!=='sl'){document.documentElement.lang=l;document.documentElement.className=(document.documentElement.className+' pre-lang').trim();}}catch(e){}})();</script>
 <style>html.pre-lang [data-i18n],html.pre-lang [data-i18n-html]{visibility:hidden}</style>
 <script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mx-intro')}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/solutions.css?v=20261205-tecaji">
 </head>
 <body>
 
@@ -137,26 +138,91 @@
   <div class="wrap">
     <h2 class="h2" data-i18n="s3.title">Naše rešitve</h2>
     <p class="lead" data-i18n="s3.lead">Od izdelave prve strani do avtomatizacije in pridobivanja strank.</p>
-    <div class="grid g4">
-      <a class="card solution-card" href="pages/izdelava-spletnih-strani.html" data-route="create">
-        <h3 data-i18n="s3.a.t">Izdelava spletnih strani</h3><p data-i18n="s3.a.d">Od preproste strani storitev do polnopravne strani podjetja. Plačilo po potrditvi končne strani za standardna paketa START in BUSINESS.</p>
-        <span class="solution-highlight solution-highlight--price" data-i18n="s3.a.price">Od 300 €</span>
-        <span class="more" data-i18n="s3.a.more">Oglejte si pakete →</span>
+    <div class="sol-grid">
+      <a class="sol-card" href="pages/izdelava-spletnih-strani.html" data-route="create">
+        <span class="sol-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span>
+        <h3 data-i18n="s3n.a.t">Izdelava spletnih strani</h3>
+        <p class="sol-who" data-i18n="s3n.a.who">Nova stran za vaše podjetje ali storitev.</p>
+        <div class="sol-price" data-i18n="s3n.a.price">od 300 €</div>
+        <p class="sol-note" data-i18n="s3n.a.note">Plačilo po potrditvi strani*</p>
+        <div class="sol-line" aria-hidden="true"></div>
+        <ul class="sol-checks">
+          <li data-i18n="s3n.a.c1">Od predstavitvene strani do strani podjetja</li>
+          <li data-i18n="s3n.a.c2">Prilagojeno telefonu</li>
+          <li data-i18n="s3n.a.c3">Obrazec za povpraševanje</li>
+        </ul>
+        <span class="sol-btn" data-i18n="s3n.a.btn">Oglejte si pakete →</span>
       </a>
-      <a class="card solution-card improve-card" href="pages/izboljsanje-spletnih-strani.html" data-route="improve">
-        <h3 data-i18n="s3.b.t">Izboljšanje spletnih strani</h3><p data-i18n="s3.b.d">Odpravimo napake, osvežimo videz in dodamo funkcije. Brezplačen hiter pregled spletne strani.</p>
-        <span class="solution-highlight"><b data-i18n="s3.b.adv">Dodelave od 30 €</b><small data-i18n="s3.b.free">Brezplačen hiter pregled spletne strani</small></span>
-        <span class="more" data-i18n="s3.b.more">Izboljšajte stran →</span>
+      <a class="sol-card" href="pages/izboljsanje-spletnih-strani.html" data-route="improve">
+        <span class="sol-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5 6 12v5.5h5.5l8.5-8.5-5.5-5.5z"/><path d="M12.5 5.5 18 11M4 21h9"/></svg></span>
+        <h3 data-i18n="s3n.b.t">Izboljšanje spletnih strani</h3>
+        <p class="sol-who" data-i18n="s3n.b.who">Stran že imate, a ne prinaša povpraševanj.</p>
+        <div class="sol-price" data-i18n="s3n.b.price">od 30 €</div>
+        <p class="sol-note" data-i18n="s3n.b.note">Hiter pregled brezplačno</p>
+        <div class="sol-line" aria-hidden="true"></div>
+        <ul class="sol-checks">
+          <li data-i18n="s3n.b.c1">Odpravimo napake</li>
+          <li data-i18n="s3n.b.c2">Osvežimo videz</li>
+          <li data-i18n="s3n.b.c3">Dodamo nove funkcije</li>
+        </ul>
+        <span class="sol-btn" data-i18n="s3n.b.btn">Izboljšajte stran →</span>
       </a>
-      <a class="card solution-card" href="pages/ai-avtomatizacija.html" data-route="ai">
-        <h3 data-i18n="s3.c.t">AI-asistent in avtomatizacija</h3><p data-i18n="s3.c.d">Upravljajte spletno stran prek Telegrama: dodajajte storitve, posodabljajte informacije in objavljajte članke. Avtomatizirajte obdelavo povpraševanj in ponavljajoče se naloge.</p>
-        <span class="solution-highlight" data-i18n="s3.c.adv">Vaša stran. Vaš Telegram. Vaš AI-pomočnik.</span>
-        <span class="more" data-i18n="s3.c.more">Oglejte si možnosti →</span>
+      <a class="sol-card sol-card--new" href="pages/spletni-tecaji.html" data-route="tecaji">
+        <span class="sol-badge" data-i18n="s3n.badge">NOVO</span>
+        <span class="sol-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m10 8.5 6 3.5-6 3.5z"/></svg></span>
+        <h3 data-i18n="s3n.c.t">Spletni tečaj na vaši strani</h3>
+        <p class="sol-who" data-i18n="s3n.c.who">Prodajajte svoje znanje brez mesečne naročnine.</p>
+        <div class="sol-price" data-i18n="s3n.c.price">900 €</div>
+        <p class="sol-note" data-i18n="s3n.c.note">Tudi za obstoječe spletne strani</p>
+        <div class="sol-line" aria-hidden="true"></div>
+        <ul class="sol-checks">
+          <li data-i18n="s3n.c.c1">Prodajna stran tečaja</li>
+          <li data-i18n="s3n.c.c2">Plačilo s kartico (Stripe)</li>
+          <li data-i18n="s3n.c.c3">Samodejni dostop in portal za učence</li>
+        </ul>
+        <span class="sol-btn" data-i18n="s3n.c.btn">Kaj je vključeno →</span>
       </a>
-      <a class="card solution-card ads-card" href="pages/reklama-in-promocija.html" data-route="ads">
-        <h3 data-i18n="s3.d.t">Oglaševanje in promocija</h3><p data-i18n="s3.d.d">Nastavimo Google Ads, oglaševanje na Facebooku in Instagramu, izboljšamo iskalno vidnost in povežemo analitiko. Pomagamo privabiti potencialne stranke.</p>
-        <span class="solution-highlight" data-i18n="s3.d.adv">Od oglaševanja do iskalne promocije</span>
-        <span class="more" data-i18n="s3.d.more">Pridobite stranke →</span>
+      <a class="sol-card" href="pages/ai-avtomatizacija.html" data-route="ai">
+        <span class="sol-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.2-.6L3 21l1.9-5.6a8 8 0 0 1-.9-3.6A8.4 8.4 0 0 1 12.5 3.5 8.4 8.4 0 0 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg></span>
+        <h3 data-i18n="s3n.d.t">AI-asistent in avtomatizacija</h3>
+        <p class="sol-who" data-i18n="s3n.d.who">Upravljajte stran z običajnimi sporočili v Telegramu.</p>
+        <div class="sol-price" data-i18n="s3n.d.price">od 29 € / mesec</div>
+        <p class="sol-note" data-i18n="s3n.d.note">—</p>
+        <div class="sol-line" aria-hidden="true"></div>
+        <ul class="sol-checks">
+          <li data-i18n="s3n.d.c1">Spremembe in novi članki prek Telegrama</li>
+          <li data-i18n="s3n.d.c2">Samodejna obdelava povpraševanj</li>
+          <li data-i18n="s3n.d.c3">Vi vedno potrdite spremembe</li>
+        </ul>
+        <span class="sol-btn" data-i18n="s3n.d.btn">Oglejte si možnosti →</span>
+      </a>
+      <a class="sol-card" href="pages/reklama-in-promocija.html" data-route="ads">
+        <span class="sol-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8.5a5 5 0 0 1 0 7M17 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+        <h3 data-i18n="s3n.e.t">Oglaševanje in promocija</h3>
+        <p class="sol-who" data-i18n="s3n.e.who">Pripeljemo prave obiskovalce na vašo stran.</p>
+        <div class="sol-price" data-i18n="s3n.e.price">Po dogovoru</div>
+        <p class="sol-note" data-i18n="s3n.e.note">Glede na cilje in proračun</p>
+        <div class="sol-line" aria-hidden="true"></div>
+        <ul class="sol-checks">
+          <li data-i18n="s3n.e.c1">Google Ads</li>
+          <li data-i18n="s3n.e.c2">Facebook in Instagram</li>
+          <li data-i18n="s3n.e.c3">Merjenje povpraševanj</li>
+        </ul>
+        <span class="sol-btn" data-i18n="s3n.e.btn">Pridobite stranke →</span>
+      </a>
+      <a class="sol-card" href="pages/brezplacna-analiza.html" data-route="analiza">
+        <span class="sol-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+        <h3 data-i18n="s3n.f.t">Brezplačna analiza strani</h3>
+        <p class="sol-who" data-i18n="s3n.f.who">Ne veste, kje začeti? Najprej preverimo vašo stran.</p>
+        <div class="sol-price" data-i18n="s3n.f.price">0 €</div>
+        <p class="sol-note" data-i18n="s3n.f.note">Povzetek na e-pošto</p>
+        <div class="sol-line" aria-hidden="true"></div>
+        <ul class="sol-checks">
+          <li data-i18n="s3n.f.c1">Hitrost in mobilna različica</li>
+          <li data-i18n="s3n.f.c2">Varnost in obrazci</li>
+          <li data-i18n="s3n.f.c3">3 najpomembnejši popravki</li>
+        </ul>
+        <span class="sol-btn" data-i18n="s3n.f.btn">Preverite svojo stran →</span>
       </a>
     </div>
   </div>
@@ -330,6 +396,7 @@
         <a href="pages/izboljsanje-spletnih-strani.html" data-i18n="s3.b.t">Izboljšanje spletnih strani</a>
         <a href="pages/ai-avtomatizacija.html" data-i18n="s3.c.t">AI-asistent in avtomatizacija</a>
         <a href="pages/reklama-in-promocija.html" data-i18n="s3.d.t">Oglaševanje in promocija</a>
+        <a href="pages/spletni-tecaji.html" data-i18n="footer.tecaji">Spletni tečaji</a>
         <a href="pages/brezplacna-analiza.html">Brezplačna analiza</a>
       </div>
       <div id="footcontact">
@@ -362,8 +429,8 @@
 
 <script src="assets/config.js?v=20261122-motion"></script>
 <script src="assets/lead-submit.js?v=20261119-konv3"></script>
-<script src="assets/i18n.js?v=20261119-konv3"></script>
-<script src="assets/ai-i18n.js?v=20261119-konv3"></script>
+<script src="assets/i18n.js?v=20261205-tecaji"></script>
+<script src="assets/ai-i18n.js?v=20261205-tecaji"></script>
 <script src="assets/app.js?v=20261119-konv3"></script>
 <script src="assets/telegram-home.js?v=20261024-main"></script>
 <script>
@@ -386,7 +453,7 @@
     setTimeout(show, 2600);
   })();
 </script>
-  <script src="assets/cursor.js"></script>
+  <script src="assets/cursor.js?v=20261205-tecaji"></script>
 <script src="/assets/consent.js?v=20261119-konv3" defer></script>
 <script src="assets/frame.js?v=20261028-frame2" defer></script>
 <script src="assets/vendor/lenis.min.js?v=1.1.20" defer></script>

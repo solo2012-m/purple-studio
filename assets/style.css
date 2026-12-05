@@ -1699,3 +1699,6 @@ html.mx-intro .hero h1{visibility:hidden;animation:mxShow 0s 2s forwards}
   .work-shot img[src*="-full."]{transition:none}
   .tgm-row.mx-wait{display:flex}
 }
+
+/* firefly above content, below header and modals */
+.firefly{z-index:35}

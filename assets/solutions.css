@@ -1,0 +1,63 @@
+/* Solo.Pov — единый шаблон карточек «Naše rešitve» + бегущая рамка анализа.
+   Класс .sol-card (не .svc — он занят анимированным блоком Telegram). */
+
+.sol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.sol-card{position:relative;display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;text-decoration:none;color:inherit;transition:border-color .18s,transform .18s,box-shadow .18s}
+.sol-card:hover,.sol-card:focus-visible{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 22px 46px -32px rgba(255,212,0,.45);outline:none}
+.sol-card .sol-ico{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);border:1px solid rgba(255,212,0,.35);display:flex;align-items:center;justify-content:center;color:var(--accent);flex:0 0 auto}
+.sol-card .sol-ico svg{width:20px;height:20px;display:block}
+.sol-card h3{font:700 18.5px/1.3 "Space Grotesk",sans-serif;margin:14px 0 8px;letter-spacing:-.01em}
+.sol-card .sol-who{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;min-height:3em}
+.sol-card .sol-price{margin-top:16px;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--accent);letter-spacing:-.01em}
+.sol-card .sol-note{margin:5px 0 0;color:var(--muted);font-size:12.8px;line-height:1.45;min-height:1.45em}
+.sol-card .sol-line{height:1px;background:var(--line);margin:16px 0 14px}
+.sol-card .sol-checks{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--muted);font-size:14px;line-height:1.45}
+.sol-card .sol-checks li{position:relative;padding-left:22px}
+.sol-card .sol-checks li:before{content:"\2713";position:absolute;left:0;top:0;color:var(--accent);font-weight:700;font-size:13.5px}
+.sol-card .sol-btn{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:11px 16px;font:600 14px Inter,sans-serif;color:var(--ink);text-align:center;transition:background .18s,color .18s,border-color .18s}
+.sol-card:hover .sol-btn,.sol-card:focus-visible .sol-btn{background:var(--accent);border-color:var(--accent);color:#111003}
+.sol-card--new{border-color:rgba(255,212,0,.5);box-shadow:0 24px 54px -40px rgba(255,212,0,.55)}
+.sol-card--new .sol-btn{background:var(--accent);border-color:var(--accent);color:#111003}
+.sol-badge{position:absolute;top:14px;right:14px;background:var(--accent);color:#111003;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.12em;padding:5px 9px;border-radius:999px}
+
+@media(max-width:900px){.sol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.sol-grid{grid-template-columns:1fr}.sol-card .sol-who{min-height:0}}
+
+/* ── Бегущая жёлтая искра по рамке блока «Brezplačna analiza» ── */
+#analiza .card{border:1px solid rgba(255,212,0,.22)}
+@property --sol-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@supports (background:conic-gradient(from var(--sol-a),#000,#fff)){
+  #analiza .card{
+    border:1px solid transparent;
+    background:
+      linear-gradient(var(--surface),var(--surface)) padding-box,
+      conic-gradient(from var(--sol-a),
+        rgba(255,212,0,.16) 0deg,
+        rgba(255,212,0,.16) 250deg,
+        #FFD400 320deg,
+        #FFF3B0 345deg,
+        rgba(255,212,0,.16) 360deg) border-box;
+    animation:sol-border 4s linear infinite;
+  }
+}
+@keyframes sol-border{to{--sol-a:360deg}}
+
+@media(prefers-reduced-motion:reduce){
+  #analiza .card{animation:none;border:1px solid rgba(255,212,0,.28)}
+  .sol-card{transition:none}
+}
+
+/* CTA под тарифами — «Prodajate znanje?» (страница изdelava) */
+.sol-tecaji-cta{display:flex;align-items:center;gap:16px;margin:26px 0 10px;padding:18px 22px;border:1px solid rgba(255,212,0,.4);border-radius:14px;background:linear-gradient(120deg,rgba(255,212,0,.1),rgba(255,212,0,.02) 60%,transparent);text-decoration:none;color:var(--ink);transition:border-color .2s ease,transform .2s ease}
+.sol-tecaji-cta:hover,.sol-tecaji-cta:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.sol-tecaji-cta__badge{flex:0 0 auto;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--accent);color:#08080A}
+.sol-tecaji-cta__txt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 auto}
+.sol-tecaji-cta__txt strong{font:600 17px/1.3 "Space Grotesk",system-ui,sans-serif}
+.sol-tecaji-cta__txt span{color:var(--muted);font-size:14px;line-height:1.5}
+.sol-tecaji-cta__btn{flex:0 0 auto;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,212,0,.55);color:var(--accent);font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.sol-tecaji-cta:hover .sol-tecaji-cta__btn,.sol-tecaji-cta:focus-visible .sol-tecaji-cta__btn{background:var(--accent);color:#08080A}
+@media(max-width:760px){
+  .sol-tecaji-cta{flex-wrap:wrap;gap:10px;padding:16px}
+  .sol-tecaji-cta__txt{flex:1 1 100%;order:3}
+  .sol-tecaji-cta__btn{margin-left:auto;order:2}
+}

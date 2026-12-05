@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Spletni tečaj na vaši spletni strani — prodajna stran, plačilo in portal za učence | Solo.Pov</title>
+<meta name="description" content="Prodajajte svoj spletni tečaj na lastni strani: prodajna stran, plačilo s kartico prek Stripe, samodejni dostop po e-pošti in zaprt portal za učence. 900 €, brez mesečne naročnine platformi.">
+<link rel="canonical" href="https://solopov.si/pages/spletni-tecaji.html">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-tecaji">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SOLO.POV">
+<meta property="og:title" content="Spletni tečaj na vaši spletni strani — Solo.Pov">
+<meta property="og:description" content="Prodajna stran tečaja, plačilo s kartico prek Stripe, samodejni dostop po e-pošti in zaprt portal za učence. 900 €, brez mesečne naročnine platformi.">
+<meta property="og:url" content="https://solopov.si/pages/spletni-tecaji.html">
+<meta property="og:image" content="https://solopov.si/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.tc-hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:44px;align-items:center;padding:58px 0 54px}
+.tc-hero h1{font:700 clamp(32px,4.6vw,54px)/1.06 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:12px 0 14px}
+.tc-hero .tc-lead{color:var(--muted);font-size:17px;line-height:1.6;max-width:58ch;margin:0}
+.tc-hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.tc-hero .tc-note{display:block;color:var(--muted);font-size:13px;margin-top:14px;max-width:52ch}
+.tc-pricecard{position:relative;background:var(--surface);border:1px solid rgba(255,212,0,.32);border-radius:18px;padding:28px 26px;box-shadow:0 30px 70px -40px rgba(255,212,0,.45)}
+.tc-pricecard .tc-price{font:700 clamp(38px,5vw,54px)/1 "Space Grotesk",sans-serif;color:var(--accent);letter-spacing:-.02em}
+.tc-pricecard .tc-price small{display:block;font:500 12.5px/1.5 Inter,sans-serif;color:var(--muted);letter-spacing:0;margin-top:8px}
+.tc-pricecard ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px;font-size:14.5px;color:var(--ink)}
+.tc-pricecard li{position:relative;padding-left:22px}
+.tc-pricecard li:before{content:"\2713";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+.tc-sect{padding:64px 0}
+.tc-sect .h2{font-size:clamp(26px,3.2vw,36px)}
+.tc-sect .lead{max-width:62ch}
+.tc-steps{counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.tc-step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 20px;position:relative}
+.tc-step:before{counter-increment:st;content:counter(st);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--accent-soft);border:1px solid rgba(255,212,0,.35);color:var(--accent);font:700 15px "Space Grotesk",sans-serif;margin-bottom:14px}
+.tc-step p{margin:0;color:var(--muted);font-size:15px}
+.tc-check{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:28px}
+.tc-check div{position:relative;padding-left:26px;color:var(--muted);font-size:15.3px;line-height:1.6}
+.tc-check div:before{content:"\2713";position:absolute;left:0;top:1px;color:var(--accent);font-weight:700}
+.tc-check b{color:var(--ink)}
+.tc-scope{margin:22px 0 0;color:var(--muted);font-size:13.5px;border-left:2px solid var(--accent);padding-left:14px}
+.tc-cost{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.tc-cost>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.tc-cost>div.hl{border-color:rgba(255,212,0,.4);background:linear-gradient(180deg,rgba(255,212,0,.06),transparent 60%)}
+.tc-cost h3{font:700 19px/1.25 "Space Grotesk",sans-serif;margin:0 0 14px}
+.tc-cost ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.tc-cost li{margin-bottom:7px}
+.tc-cost .tc-note{margin:18px 0 0;color:var(--muted);font-size:13.5px;max-width:80ch}
+.tc-extra{margin-top:26px;border-top:1px solid var(--line)}
+.tc-extra a,.tc-extra p{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px;text-decoration:none}
+.tc-extra a:hover{color:var(--accent)}
+.tc-pay{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;color:var(--ink);font-size:15.5px}
+.tc-form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:26px;max-width:720px}
+.tc-form label{display:block;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.tc-form .row{margin:0 0 16px}
+.tc-form input[type=text],.tc-form input[type=email],.tc-form input[type=url],.tc-form textarea,.tc-form select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--ink);font:400 16px Inter,sans-serif}
+.tc-form textarea{min-height:96px;resize:vertical}
+.tc-form .tc-radio{display:flex;gap:20px;padding-top:4px}
+.tc-form .tc-radio label{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);margin:0}
+.tc-form .tc-consent{display:flex;gap:10px;align-items:flex-start}
+.tc-form .tc-consent label{text-transform:none;letter-spacing:0;font-size:13.5px;line-height:1.5;color:var(--muted);margin:0}
+.tc-form .btn{width:100%;padding:16px 20px;font-size:16px;margin-top:6px}
+.tc-err{color:#ff8a8a;font-size:14px;margin:12px 0 0}
+.tc-ok{display:none;border:1px solid rgba(255,212,0,.45);background:rgba(255,212,0,.08);border-radius:12px;padding:16px 18px;margin-top:16px;font-size:15px}
+.tc-lang{display:flex;gap:4px;margin-left:auto}
+.tc-lang button{background:none;border:1px solid transparent;border-radius:999px;color:var(--muted);font:600 13px Inter,sans-serif;min-width:44px;min-height:44px;cursor:pointer}
+.tc-lang button.on{color:var(--accent);border-color:var(--line)}
+.tc-contacts{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;padding:18px 0 4px}
+.tc-contacts a{color:var(--ink);text-decoration:none;padding:10px 0}
+.tc-contacts a:hover{color:var(--accent)}
+@media(max-width:940px){.tc-hero{grid-template-columns:1fr;gap:24px;padding:40px 0 36px}.tc-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.tc-hdr nav{display:none}.tc-check{grid-template-columns:1fr}.tc-cost{grid-template-columns:1fr}.tc-steps{grid-template-columns:1fr}.tc-sect{padding:46px 0}.tc-form{padding:20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hdr tc-hdr">
+    <a class="logo" href="../index.html"><img src="../assets/img/logo-mark.png?v=2" alt="SOLO.POV" width="1216" height="551"></a>
+    <nav>
+      <a href="../index.html" data-i18n="nav.home">Domov</a>
+      <a href="izdelava-spletnih-strani.html" data-i18n="nav.create">Izdelava</a>
+      <a href="izboljsanje-spletnih-strani.html" data-i18n="nav.improve">Izboljšave</a>
+      <a href="ai-avtomatizacija.html" data-i18n="nav.ai">AI in avtomatizacija</a>
+      <a href="spletni-tecaji.html" style="color:var(--ink)" data-i18n="nav.tecaji">Tečaji</a>
+    </nav>
+    <div class="tc-lang" role="group" aria-label="Jezik">
+      <button type="button" data-l="sl">SL</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="first">
+  <div class="wrap tc-hero">
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">Spletni tečaji · Solo.Pov</span>
+      <h1 data-i18n="hero.h1">Prodajajte svoj tečaj na lastni spletni strani</h1>
+      <p class="tc-lead" data-i18n="hero.lead">Pripravimo prodajno stran tečaja in zaprt portal za učence. Kupec plača s kartico, dostop prejme samodejno po e-pošti in lekcije gleda v svojem portalu. Brez mesečne naročnine platformi.</p>
+      <div class="actions">
+        <a class="btn" href="#povprasevanje" data-i18n="hero.cta1">Želim tečaj na svoji strani</a>
+        <a class="btn ghost" href="#kako-deluje" data-i18n="hero.cta2">Kako deluje</a>
+      </div>
+      <span class="tc-note" data-i18n="hero.note">Imate že spletno stran? Tečaj dodamo nanjo. Nimate strani? Postavimo samostojno stran tečaja.</span>
+    </div>
+    <aside class="tc-pricecard">
+      <div class="tc-price"><span data-i18n="hero.price">900 €</span><small data-i18n="hero.priceNote">Končna cena, DDV se ne obračunava.</small></div>
+      <ul>
+        <li data-i18n="hero.card1">Prodajna stran tečaja</li>
+        <li data-i18n="hero.card2">Plačilo s kartico (Stripe)</li>
+        <li data-i18n="hero.card3">Portal za učence z napredkom</li>
+        <li data-i18n="hero.card4">Skrbniška stran za pregled prodaje</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="tc-sect">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="aud.title">Za koga je</h2>
+    <p class="lead" data-i18n="aud.lead">Za ljudi, ki imajo znanje in ga želijo prodajati brez tehničnega dela.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">01</div><h3 data-i18n="aud.i1t">Trenerji in coachi</h3><p data-i18n="aud.i1d">Svoje programe želite ponuditi širšemu krogu ljudi.</p></div>
+      <div class="card"><div class="ico">02</div><h3 data-i18n="aud.i2t">Kozmetičarke, vizažistke, frizerji</h3><p data-i18n="aud.i2d">Učite svoje znanje in želite tečaj, ne le terminov.</p></div>
+      <div class="card"><div class="ico">03</div><h3 data-i18n="aud.i3t">Učitelji joge, plesa in fitnesa</h3><p data-i18n="aud.i3d">Tečaj dopolni vadbo in prinese stalni prihodek.</p></div>
+      <div class="card"><div class="ico">04</div><h3 data-i18n="aud.i4t">Mojstri in strokovnjaki</h3><p data-i18n="aud.i4d">Imate znanje, ki ga želijo kupiti drugi.</p></div>
+      <div class="card"><div class="ico">05</div><h3 data-i18n="aud.i5t">Kdor že prodaja prek Instagrama</h3><p data-i18n="aud.i5d">Povezave pošiljate ročno in izgubljate nadzor nad dostopom.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tc-sect" id="kako-deluje">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="how.title">Kako deluje</h2>
+    <p class="lead" data-i18n="how.lead">Štirje koraki od nakupa do ogleda lekcije.</p>
+    <div class="tc-steps">
+      <div class="tc-step"><p data-i18n="how.s1">Obiskovalec odpre prodajno stran tečaja in klikne »Kupi tečaj«.</p></div>
+      <div class="tc-step"><p data-i18n="how.s2">Plača s kartico, Apple Pay ali Google Pay (Stripe). Denar gre neposredno na vaš račun.</p></div>
+      <div class="tc-step"><p data-i18n="how.s3">Takoj prejme e-pošto z geslom za vstop — z vašega e-poštnega naslova.</p></div>
+      <div class="tc-step"><p data-i18n="how.s4">V svojem portalu gleda lekcije, sistem beleži napredek. Vi v skrbniški strani vidite, kdo je kupil in koliko je pogledal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tc-sect">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="inc.title">Kaj je vključeno — 900 €</h2>
+    <p class="lead" data-i18n="inc.lead">Vse, kar potrebujete za prvo prodajo tečaja.</p>
+    <div class="tc-check">
+      <div data-i18n-html="inc.i1"><b>Prodajna stran tečaja</b> — do 9 blokov.</div>
+      <div data-i18n-html="inc.i2"><b>Zaprt portal za učence</b> — prijava, lekcije, napredek.</div>
+      <div data-i18n-html="inc.i3"><b>Video lekcije</b> — YouTube ali Bunny Stream.</div>
+      <div data-i18n-html="inc.i4"><b>Plačilo s Stripe</b> — kartice, Apple Pay, Google Pay.</div>
+      <div data-i18n-html="inc.i5"><b>Samodejni dostop</b> — račun in geslo po plačilu.</div>
+      <div data-i18n-html="inc.i6"><b>Skrbniška stran</b> — prodaja in napredek učencev.</div>
+      <div data-i18n-html="inc.i7"><b>Analitika za oglaševanje</b> — Meta Pixel in GA4.</div>
+      <div data-i18n-html="inc.i8"><b>Pravna besedila</b> — pogoji, soglasje, GDPR.</div>
+      <div data-i18n-html="inc.i9"><b>Preizkus celotne poti nakupa</b> na telefonu in računalniku.</div>
+    </div>
+    <p class="tc-scope" data-i18n="inc.scope">Obseg: en tečaj z eno ceno, do 15 video lekcij. Rok: 2–3 tedne po prejemu gradiv.</p>
+  </div>
+</section>
+
+<section class="tc-sect">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="site.title">Imate spletno stran ali ne?</h2>
+    <div class="grid g2">
+      <div class="card"><h3 data-i18n="site.a.t">Že imate spletno stran</h3><p data-i18n="site.a.d">Prodajno stran in portal dodamo na vašo obstoječo stran, v njenem slogu in na vaši domeni. Stran ne predelujemo. Potrebujemo dostop do gostovanja.</p></div>
+      <div class="card"><h3 data-i18n="site.b.t">Nimate spletne strani</h3><p data-i18n="site.b.d">Postavimo samostojno stran tečaja na vaši domeni. Domeno in gostovanje plačate ponudniku neposredno.</p><a class="more" href="izdelava-spletnih-strani.html" data-i18n="site.b.link">Celotna spletna stran podjetja je na voljo od 300 €.</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tc-sect">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="cost.title">Vaši stroški po predaji</h2>
+    <p class="lead" data-i18n="cost.lead">Primerjamo dva načina prodaje tečaja.</p>
+    <div class="tc-cost">
+      <div>
+        <h3 data-i18n="cost.a.t">Platforme za tečaje</h3>
+        <ul>
+          <li data-i18n="cost.a.1">mesečna naročnina</li>
+          <li data-i18n="cost.a.2">tečaj živi na njihovi poddomeni</li>
+          <li data-i18n="cost.a.3">podatki kupcev so na tuji platformi</li>
+        </ul>
+      </div>
+      <div class="hl">
+        <h3 data-i18n="cost.b.t">Solo.Pov</h3>
+        <ul>
+          <li data-i18n="cost.b.1">enkratno plačilo 900 €</li>
+          <li data-i18n="cost.b.2">tečaj na vaši domeni</li>
+          <li data-i18n="cost.b.3">kupci in podatki ostanejo vaši</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tc-note" data-i18n="cost.note">Mesečno plačate le provizijo Stripe od posamezne prodaje; video na YouTube je brezplačen, na Bunny Stream za manjši tečaj običajno nekaj evrov na mesec.</p>
+  </div>
+</section>
+
+<section class="tc-sect">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="ext.title">Dodatno (po želji)</h2>
+    <div class="tc-extra">
+      <p><span data-i18n="ext.i1">Vzdrževanje in pomoč učencem — od 29 € na mesec</span></p>
+      <p><span data-i18n="ext.i2">Dodaten tečaj v istem portalu — po dogovoru</span></p>
+      <p><span data-i18n="ext.i3">Promocijski video za tečaj — po dogovoru</span></p>
+      <a href="reklama-in-promocija.html"><span data-i18n="ext.i4">Oglaševanje tečaja (Meta, Google) — po dogovoru</span><span aria-hidden="true">&#8594;</span></a>
+    </div>
+    <p class="tc-pay" data-i18n="pay.line">50 % ob začetku dela, 50 % po preizkusu in predaji.</p>
+  </div>
+</section>
+
+<section class="tc-sect">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="faq.title">Pogosta vprašanja</h2>
+    <div style="margin-top:26px">
+      <details class="faq"><summary data-i18n="faq.q1">Imam že spletno stran. Jo morate predelati?</summary><p data-i18n="faq.a1">Ne. Prodajno stran in portal dodamo na obstoječo stran v njenem slogu. Potrebujemo dostop do gostovanja (nadzorna plošča ali FTP).</p></details>
+      <details class="faq"><summary data-i18n="faq.q2">Nimam spletne strani. Lahko vseeno naročim?</summary><p data-i18n="faq.a2">Da. Postavimo samostojno stran tečaja na vaši domeni. Če želite celotno stran podjetja, jo izdelamo od 300 €.</p></details>
+      <details class="faq"><summary data-i18n="faq.q3">Ali lahko kdo deli moje videe?</summary><p data-i18n="faq.a3">Pri YouTube (neobjavljeno) je povezavo mogoče kopirati, zato je primeren za cenejše tečaje. Bunny Stream uporablja začasne povezave in predvaja video le na vaši domeni — priporočamo ga za dražje tečaje.</p></details>
+      <details class="faq"><summary data-i18n="faq.q4">Ali lahko kupec zahteva vračilo denarja?</summary><p data-i18n="faq.a4">Pri digitalni vsebini kupec ob nakupu potrdi, da želi dostop takoj in da se s tem odpove pravici do odstopa. Besedilo pripravimo; priporočamo, da ga pregleda vaš pravni svetovalec.</p></details>
+      <details class="faq"><summary data-i18n="faq.q5">Koliko me stane vsak mesec?</summary><p data-i18n="faq.a5">Platformi ne plačujete nič. Stripe zaračuna provizijo od posamezne prodaje, video na YouTube je brezplačen, na Bunny Stream pa za manjši tečaj običajno nekaj evrov na mesec.</p></details>
+      <details class="faq"><summary data-i18n="faq.q6">Kdo napiše besedila?</summary><p data-i18n="faq.a6">Mi, po vaših gradivih (opis tečaja, program, fotografije). Vi jih pregledate in potrdite.</p></details>
+      <details class="faq"><summary data-i18n="faq.q7">Koliko časa traja izdelava?</summary><p data-i18n="faq.a7">Običajno 2–3 tedne od prejema gradiv in dostopov.</p></details>
+      <details class="faq"><summary data-i18n="faq.q8">Kdo vidi, kdo je kupil in kaj gleda?</summary><p data-i18n="faq.a8">Vi. Plačila vidite v Stripe, napredek učencev pa v skrbniški strani.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="tc-sect" id="povprasevanje">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="form.title">Povejte nam o svojem tečaju</h2>
+    <p class="lead" data-i18n="form.lead">Odgovorimo v enem delovnem dnevu s predlogom in rokom.</p>
+    <form class="tc-form" id="tcForm" novalidate>
+      <div class="row">
+        <label for="tcName" data-i18n="form.name">Ime</label>
+        <input id="tcName" type="text" name="name" autocomplete="name" required>
+      </div>
+      <div class="row">
+        <label for="tcEmail" data-i18n="form.email">E-pošta</label>
+        <input id="tcEmail" type="email" name="email" autocomplete="email" placeholder="ime@podjetje.si" required>
+      </div>
+      <div class="row">
+        <label data-i18n="form.hasSite">Ali že imate spletno stran?</label>
+        <div class="tc-radio">
+          <label><input type="radio" name="hasSite" value="da"> <span data-i18n="form.yes">Da</span></label>
+          <label><input type="radio" name="hasSite" value="ne" checked> <span data-i18n="form.no">Ne</span></label>
+        </div>
+      </div>
+      <div class="row" id="tcSiteRow" hidden>
+        <label for="tcSite" data-i18n="form.siteUrl">Naslov strani</label>
+        <input id="tcSite" type="url" name="site" placeholder="https://vase-podjetje.si">
+      </div>
+      <div class="row">
+        <label for="tcTopic" data-i18n="form.topic">O čem je vaš tečaj?</label>
+        <textarea id="tcTopic" name="topic" rows="3"></textarea>
+      </div>
+      <div class="row">
+        <label for="tcLessons" data-i18n="form.lessons">Približno koliko lekcij?</label>
+        <select id="tcLessons" name="lessons">
+          <option value="">—</option>
+          <option value="do 5" data-i18n="form.l1">do 5</option>
+          <option value="6–15" data-i18n="form.l2">6–15</option>
+          <option value="več kot 15" data-i18n="form.l3">več kot 15</option>
+          <option value="še ne vem" data-i18n="form.l4">še ne vem</option>
+        </select>
+      </div>
+      <div class="row tc-consent">
+        <input id="tcConsent" type="checkbox" required style="margin-top:4px">
+        <label for="tcConsent" data-i18n-html="form.consent">Strinjam se s <a href="zasebnost.html">politiko zasebnosti</a> in da se moji podatki uporabijo za odgovor na povpraševanje.</label>
+      </div>
+      <button class="btn" type="submit" id="tcBtn" data-i18n="form.btn">Pošlji povpraševanje</button>
+      <p class="tc-err" id="tcErr" role="alert" hidden></p>
+      <p class="tc-note" style="margin-top:12px" data-i18n="form.note">Odgovorimo v enem delovnem dnevu. Brez telefonskih klicev.</p>
+      <div class="tc-ok" id="tcOk" data-i18n="form.ok">Hvala! Povpraševanje smo prejeli. Odgovorimo v enem delovnem dnevu.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="tc-contacts">
+      <a href="mailto:info@solopov.si">info@solopov.si</a>
+      <a href="https://t.me/solo_pov" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.facebook.com/people/SoloPov/61595780889754/" target="_blank" rel="noopener">Facebook</a>
+      <a href="zasebnost.html" data-i18n="footer.privacy">Politika zasebnosti</a>
+      <a href="pogoji.html" data-i18n="footer.terms">Pogoji poslovanja</a>
+    </div>
+    <div class="footer-bottom" style="border-top:0;margin-top:0;padding-top:0">
+      <span>&copy; <span id="year"></span> Solo.Pov</span>
+    </div>
+  </div>
+</footer>
+
+<div class="firefly" id="firefly" aria-hidden="true"></div>
+
+<script src="../assets/config.js?v=20261205-tecaji"></script>
+<script src="../assets/lead-submit.js?v=20261119-konv3"></script>
+<script src="../assets/tecaji-i18n.js?v=20261205-tecaji"></script>
+<script>
+(function () {
+  'use strict';
+  function pickLang() {
+    var p = new URLSearchParams(location.search).get('lang');
+    var l = p || '';
+    if (!l) { try { l = localStorage.getItem('solo-lang') || ''; } catch (e) {} }
+    l = String(l).toLowerCase().slice(0, 2);
+    return window.ST_I18N[l] ? l : 'sl';
+  }
+  var L = pickLang();
+  var D = ST_I18N[L];
+  var M = ST_META[L] || ST_META.sl;
+
+  document.documentElement.lang = L;
+  document.title = M.title;
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', M.desc);
+  var ogt = document.querySelector('meta[property="og:title"]');
+  if (ogt) ogt.setAttribute('content', M.title);
+  var ogd = document.querySelector('meta[property="og:description"]');
+  if (ogd) ogd.setAttribute('content', M.desc);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+    var k = el.getAttribute('data-i18n');
+    if (D[k]) el.textContent = D[k];
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) {
+    var k = el.getAttribute('data-i18n-html');
+    if (D[k]) el.innerHTML = D[k];
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tc-lang button'), function (b) {
+    var l = b.getAttribute('data-l');
+    if (l === L) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+    b.addEventListener('click', function () {
+      try { localStorage.setItem('solo-lang', l); } catch (e) {}
+      var sp = new URLSearchParams(location.search);
+      sp.set('lang', l);
+      location.search = sp.toString();
+    });
+  });
+  if (L !== 'sl') {
+    Array.prototype.forEach.call(document.querySelectorAll('.tc-hdr nav a, .tc-hdr .logo'), function (a) {
+      var h = a.getAttribute('href');
+      if (h && h.indexOf('../index.html') === 0) a.setAttribute('href', h.replace('../index.html', '../index.html?lang=' + L));
+    });
+  }
+
+  var siteRow = document.getElementById('tcSiteRow');
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="hasSite"]'), function (r) {
+    r.addEventListener('change', function () {
+      var cur = document.querySelector('input[name="hasSite"]:checked');
+      siteRow.hidden = !cur || cur.value !== 'da';
+    });
+  });
+
+  var form = document.getElementById('tcForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('tcName').value.trim();
+    var email = document.getElementById('tcEmail').value.trim();
+    var site = document.getElementById('tcSite').value.trim();
+    var topic = document.getElementById('tcTopic').value.trim();
+    var lessons = document.getElementById('tcLessons').value;
+    var hasSiteEl = document.querySelector('input[name="hasSite"]:checked');
+    var hasSite = hasSiteEl ? hasSiteEl.value : '';
+    var consent = document.getElementById('tcConsent').checked;
+    var btn = document.getElementById('tcBtn');
+    var err = document.getElementById('tcErr');
+    if (btn.disabled) return;
+    err.hidden = true; err.textContent = '';
+    if (!name || !email || !consent) { err.textContent = D['form.errFill']; err.hidden = false; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = D['form.errEmail']; err.hidden = false; return; }
+    if (hasSite === 'da' && site && !/^https?:\/\//i.test(site)) site = 'https://' + site;
+    var ep = (window.SOLO_CONFIG && SOLO_CONFIG.crm && SOLO_CONFIG.crm.endpoint) || '';
+    if (!ep) { err.textContent = D['form.errSend']; err.hidden = false; return; }
+    btn.disabled = true; btn.textContent = D['form.sending'];
+
+    var answers = [
+      { question: D['form.hasSite'], answers: [hasSite === 'da' ? D['form.yes'] : D['form.no']] }
+    ];
+    if (topic) answers.push({ question: D['form.topic'], answers: [topic] });
+    if (lessons) answers.push({ question: D['form.lessons'], answers: [lessons] });
+
+    var payload = {
+      id: 'lead_' + Date.now(),
+      date: new Date().toISOString(),
+      type: 'tecaji',
+      form: 'tecaji',
+      service: 'spletni-tecaj-900',
+      interest: 'site_creation',
+      branchTitle: 'Spletni tečaj na vaši strani — 900 €',
+      siteUrl: hasSite === 'da' ? site : '',
+      email: email,
+      contact: name + ' · ' + email,
+      message: (topic || '') + (lessons ? ' · ' + lessons : ''),
+      notes: 'Povpraševanje za spletni tečaj. ' + (hasSite === 'da' ? 'Spletna stran: ' + (site || 'ni navedena') : 'Spletne strani še nima.'),
+      answers: answers,
+      page: '/pages/spletni-tecaji.html',
+      lang: L,
+      marketingConsent: false,
+      consentTextVersion: 'tecaji-2026-12',
+      status: 'new'
+    };
+    window.soloSubmitLead(ep, payload).then(function () {
+      if (window.soloTrack) window.soloTrack('generate_lead', { form: 'tecaji' });
+      if (window.soloTrackLead) window.soloTrackLead('tecaji');
+      btn.style.display = 'none';
+      document.getElementById('tcOk').style.display = 'block';
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = D['form.btn'];
+      err.textContent = D['form.errSend']; err.hidden = false;
+    });
+  });
+})();
+</script>
+<script src="../assets/cursor.js?v=20261205-tecaji"></script>
+<script src="/assets/consent.js?v=20261119-konv3" defer></script>
+<script src="../assets/vendor/lenis.min.js?v=1.1.20" defer></script>
+<script src="../assets/motion.js?v=20261122" defer></script>
+<script src="../assets/side-rays.js?v=20261203" defer></script>
+</body>
+</html>

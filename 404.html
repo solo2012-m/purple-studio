@@ -31,6 +31,9 @@ a.home{display:inline-block;margin-top:22px;color:var(--muted);padding:10px}
   </div>
   <a class="home" href="/">← solopov.si</a>
 </div>
+<style>.firefly{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:35;opacity:0;transition:opacity .45s ease;mix-blend-mode:screen;background:radial-gradient(circle at center,rgba(255,212,0,.20) 0%,rgba(255,212,0,.10) 30%,rgba(255,212,0,.035) 55%,rgba(255,212,0,0) 72%);transform:translate3d(-600px,-600px,0) translate(-50%,-50%);will-change:transform;filter:blur(2px)}.firefly.on{opacity:1}.firefly.hot{background:radial-gradient(circle at center,rgba(255,212,0,.30) 0%,rgba(255,212,0,.14) 30%,rgba(255,212,0,.05) 55%,rgba(255,212,0,0) 72%)}@media (pointer:coarse){.firefly{display:none}}</style>
 <script src="assets/side-rays.js?v=20261203" defer></script>
+<div class="firefly" id="firefly" aria-hidden="true"></div>
+<script src="assets/cursor.js?v=20261205-tecaji" defer></script>
 </body>
 </html>

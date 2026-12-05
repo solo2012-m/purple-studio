@@ -82,7 +82,9 @@ window.SOLO_I18N = {
     "improve.demo.sub": "Primer prikazuje smer prenove, ne pa resničnega rezultata stranke.",
     "improve.demo.before": "Prej",
     "improve.demo.after": "Potem",
-    "improve.demo.caption": "Predstavitev, ne resničen primer."
+    "improve.demo.caption": "Predstavitev, ne resničen primer.",
+    "nav.tecaji": "Tečaji",
+    "footer.tecaji": "Spletni tečaji"
   },
   "ru": {
     "create.nav.home": "Главная",
@@ -167,7 +169,9 @@ window.SOLO_I18N = {
     "improve.demo.sub": "Пример показывает направление редизайна, а не реальный клиентский результат.",
     "improve.demo.before": "До",
     "improve.demo.after": "После",
-    "improve.demo.caption": "Демонстрация, не реальный кейс."
+    "improve.demo.caption": "Демонстрация, не реальный кейс.",
+    "nav.tecaji": "Курсы",
+    "footer.tecaji": "Онлайн-курсы"
   },
   "en": {
     "create.nav.home": "Home",
@@ -252,7 +256,9 @@ window.SOLO_I18N = {
     "improve.demo.sub": "The example shows the direction of the renovation, not the real customer result.",
     "improve.demo.before": "Earlier",
     "improve.demo.after": "Then",
-    "improve.demo.caption": "A demo, not a real example."
+    "improve.demo.caption": "A demo, not a real example.",
+    "nav.tecaji": "Courses",
+    "footer.tecaji": "Online courses"
   },
   "de": {
     "create.nav.home": "Zuhause",
@@ -337,7 +343,9 @@ window.SOLO_I18N = {
     "improve.demo.sub": "Das Beispiel zeigt die Richtung der Renovierung, nicht das tatsächliche Kundenergebnis.",
     "improve.demo.before": "Früher",
     "improve.demo.after": "Dann",
-    "improve.demo.caption": "Eine Demo, kein echtes Beispiel."
+    "improve.demo.caption": "Eine Demo, kein echtes Beispiel.",
+    "nav.tecaji": "Kurse",
+    "footer.tecaji": "Online-Kurse"
   }
 };
 
@@ -450,7 +458,9 @@ window.SOLO_IMPROVE = {
       "Analiza virov prometa, če so dostopni.",
       "Analiza konverzij, če so na voljo podatki.",
       "Načrt izboljšav po prioritetah."
-    ]
+    ],
+    "nav.tecaji": "Tečaji",
+    "footer.tecaji": "Spletni tečaji"
   },
   "ru": {
     "create.nav.home": "Главная",
@@ -560,7 +570,9 @@ window.SOLO_IMPROVE = {
       "Анализ источников трафика при наличии доступа.",
       "Анализ конверсий при наличии данных.",
       "План доработок по приоритетам."
-    ]
+    ],
+    "nav.tecaji": "Курсы",
+    "footer.tecaji": "Онлайн-курсы"
   },
   "en": {
     "create.nav.home": "Home",
@@ -670,7 +682,9 @@ window.SOLO_IMPROVE = {
       "Analysis of traffic sources, if available.",
       "Conversion analysis, if data is available.",
       "Prioritized improvement plan."
-    ]
+    ],
+    "nav.tecaji": "Courses",
+    "footer.tecaji": "Online courses"
   },
   "de": {
     "create.nav.home": "Zuhause",
@@ -780,6 +794,8 @@ window.SOLO_IMPROVE = {
       "Analyse der Verkehrsquellen, sofern verfügbar.",
       "Conversion-Analyse, sofern Daten verfügbar.",
       "Priorisierter Verbesserungsplan."
-    ]
+    ],
+    "nav.tecaji": "Kurse",
+    "footer.tecaji": "Online-Kurse"
   }
 };

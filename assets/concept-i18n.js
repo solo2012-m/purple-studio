@@ -41,6 +41,9 @@ window.SOLO_I18N = {
     "price.compareLead": "Pregled, kaj je vključeno v posamezen paket.",
     "price.addons": "Dodajte možnosti, ki jih potrebujete",
     "price.addonsLead": "Posamezne funkcije lahko dodate k izbranemu paketu.",
+    "price.tecajiTitle": "Prodajate znanje?",
+    "price.tecajiLead": "Dodamo prodajno stran in zaprt portal za spletni tečaj — 900 €, brez mesečne naročnine.",
+    "price.tecajiBtn": "Poglejte",
     "create.inc.title": "Kaj vključuje izdelava strani",
     "create.inc1.t": "Struktura in besedila",
     "create.inc1.d": "Razmislimo o logiki strani in napišemo jasna besedila za vašo storitev.",
@@ -58,7 +61,9 @@ window.SOLO_I18N = {
     "mock.services.3": "AI-avtomatizacija",
     "mock.review.label": "Primer mnenja",
     "mock.toast.t": "Povpraševanje prejeto",
-    "mock.toast.d": "Stopimo v stik"
+    "mock.toast.d": "Stopimo v stik",
+    "nav.tecaji": "Tečaji",
+    "footer.tecaji": "Spletni tečaji"
   },
   "ru": {
     "meta.title": "Solo.Pov — Создание сайтов",
@@ -100,6 +105,9 @@ window.SOLO_I18N = {
     "price.compareLead": "Наглядно, что входит в каждый тариф.",
     "price.addons": "Добавьте возможности, которые нужны именно вам",
     "price.addonsLead": "Отдельные функции можно добавить к выбранному тарифу.",
+    "price.tecajiTitle": "Продаёте знания?",
+    "price.tecajiLead": "Добавим продающую страницу и закрытый портал для онлайн-курса — 900 €, без месячной подписки.",
+    "price.tecajiBtn": "Посмотреть",
     "create.inc.title": "Что входит в создание сайта",
     "create.inc1.t": "Структура и тексты",
     "create.inc1.d": "Продумываем логику страниц и пишем понятные тексты под вашу услугу.",
@@ -117,7 +125,9 @@ window.SOLO_I18N = {
     "mock.services.3": "AI-автоматизация",
     "mock.review.label": "Пример отзыва",
     "mock.toast.t": "Заявка получена",
-    "mock.toast.d": "Мы свяжемся с вами"
+    "mock.toast.d": "Мы свяжемся с вами",
+    "nav.tecaji": "Курсы",
+    "footer.tecaji": "Онлайн-курсы"
   },
   "en": {
     "meta.title": "Solo.Pov — Creating web pages",
@@ -159,6 +169,9 @@ window.SOLO_I18N = {
     "price.compareLead": "An overview of what is included in each package.",
     "price.addons": "Add the options you need",
     "price.addonsLead": "Individual functions can be added to the selected package.",
+    "price.tecajiTitle": "Selling your knowledge?",
+    "price.tecajiLead": "We add a sales page and a closed portal for your online course — €900, no monthly subscription.",
+    "price.tecajiBtn": "See details",
     "create.inc.title": "What is involved in building a page",
     "create.inc1.t": "Structure and texts",
     "create.inc1.d": "We think about the logic of the page and write clear texts for your service.",
@@ -176,7 +189,9 @@ window.SOLO_I18N = {
     "mock.services.3": "AI-automation",
     "mock.review.label": "Example opinion",
     "mock.toast.t": "Inquiry received",
-    "mock.toast.d": "Let's get in touch"
+    "mock.toast.d": "Let's get in touch",
+    "nav.tecaji": "Courses",
+    "footer.tecaji": "Online courses"
   },
   "de": {
     "meta.title": "Solo.Pov – Webseiten erstellen",
@@ -218,6 +233,9 @@ window.SOLO_I18N = {
     "price.compareLead": "Eine Übersicht darüber, was in jedem Paket enthalten ist.",
     "price.addons": "Fügen Sie die benötigten Optionen hinzu",
     "price.addonsLead": "Dem ausgewählten Paket können einzelne Funktionen hinzugefügt werden.",
+    "price.tecajiTitle": "Verkaufen Sie Wissen?",
+    "price.tecajiLead": "Wir ergänzen eine Verkaufsseite und ein geschlossenes Portal für Ihren Online-Kurs — 900 €, ohne Monatsabo.",
+    "price.tecajiBtn": "Ansehen",
     "create.inc.title": "Was ist beim Aufbau einer Seite zu beachten?",
     "create.inc1.t": "Struktur und Texte",
     "create.inc1.d": "Wir denken über die Logik der Seite nach und schreiben klare Texte für Ihren Service.",
@@ -235,6 +253,8 @@ window.SOLO_I18N = {
     "mock.services.3": "KI-Automatisierung",
     "mock.review.label": "Beispielmeinung",
     "mock.toast.t": "Anfrage erhalten",
-    "mock.toast.d": "Nehmen wir Kontakt auf"
+    "mock.toast.d": "Nehmen wir Kontakt auf",
+    "nav.tecaji": "Kurse",
+    "footer.tecaji": "Online-Kurse"
   }
 };
