@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nakup — Ličenje za vsak dan (demo)</title>
-<meta name="description" content="Demo blagajne: povzetek naročila, podatki in plačilo s kartico. Plačilo ni aktivno.">
+<meta name="description" content="Demo blagajne: povzetek naročila in gumb za plačilo. Plačilo ni aktivno.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261205-tecaji">
-<link rel="stylesheet" href="assets/demo.css?v=20261205-tecaji">
+<link rel="stylesheet" href="/assets/style.css?v=20261205-tecaji2">
+<link rel="stylesheet" href="assets/demo.css?v=20261205-tecaji2">
 </head>
 <body>
 <div class="demo-bar">Demo platforme za spletni tečaj · vsebina je izmišljena · <a href="/pages/spletni-tecaji.html">Nazaj na Spletni tečaji</a></div>
 <header><div class="wrap tc-nav">
-  <a class="tc-brand" href="index.html"><span class="tc-mark">TK</span> Tina Kovač</a>
+  <a class="tc-brand" href="index.html"><span class="tc-mark">AD</span> Ana Demo</a>
   <span class="sp"></span>
   <a class="navlink hide-m" href="index.html#program">Program</a>
   <a class="navlink" href="vstop.html">Vstop v portal</a>
@@ -27,7 +27,7 @@
   <p style="color:var(--muted);margin:0">Dostop do portala prejmeš takoj po plačilu — na e-pošto, ki jo vpišeš spodaj.</p>
 
   <div class="tc-checkout">
-    <form class="tc-panel" data-demo-pay novalidate>
+    <form class="tc-panel" novalidate>
       <h3>Podatki za dostop</h3>
       <div class="tc-field">
         <label for="em">E-pošta</label>
@@ -38,24 +38,9 @@
         <input id="nm" type="text" placeholder="Ana Novak" autocomplete="name">
       </div>
 
-      <h3 style="margin-top:26px">Plačilo s kartico</h3>
-      <div class="tc-field">
-        <label for="cc">Številka kartice</label>
-        <input id="cc" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242">
-      </div>
-      <div class="tc-two">
-        <div class="tc-field">
-          <label for="ex">Veljavnost</label>
-          <input id="ex" type="text" placeholder="12 / 28">
-        </div>
-        <div class="tc-field">
-          <label for="cv">CVV</label>
-          <input id="cv" type="text" inputmode="numeric" placeholder="123">
-        </div>
-      </div>
-      <p style="font-size:12.5px;color:var(--muted);margin:4px 0 18px">S klikom na gumb se strinjaš s <a href="#" style="color:var(--accent)" onclick="return false">pogoji nakupa</a> in obdelavo podatkov za dostop do tečaja.</p>
-      <button class="btn" type="submit" style="width:100%">Plačaj 149 €</button>
-      <div class="tc-flash" data-pay-msg><b>Demo:</b> plačilo ni aktivno. V pravi izvedbi bi tu prejel potrditev in povezavo do portala na e-pošto. <a href="vstop.html" style="color:var(--accent)">Odpri portal →</a></div>
+      <div class="tc-sum" style="margin-top:22px"><span>Ličenje za vsak dan · 12 lekcij</span><b>149 €</b></div>
+      <a class="btn" href="vstop.html" style="width:100%;text-align:center;margin-top:14px">Plačaj 149 € (demo)</a>
+      <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">Demo: na pravi strani se tukaj odpre varno plačilo Stripe. Podatki kartice nikoli ne gredo prek naše strani.</p>
     </form>
 
     <aside class="tc-panel">
@@ -65,7 +50,7 @@
       <div class="tc-sum"><span>Delovni listi in seznami izdelkov</span><b>vključeno</b></div>
       <div class="tc-sum total"><span>Za plačilo</span><b>149 €</b></div>
       <ul style="list-style:none;padding:0;margin:22px 0 0">
-        <li style="font-size:13.5px;color:var(--muted);padding:6px 0">✓ Varen prehod na stran banke (3-D Secure)</li>
+        <li style="font-size:13.5px;color:var(--muted);padding:6px 0">✓ Plačilo poteka na strani ponudnika plačil</li>
         <li style="font-size:13.5px;color:var(--muted);padding:6px 0">✓ Račun prejmeš po e-pošti</li>
         <li style="font-size:13.5px;color:var(--muted);padding:6px 0">✓ 14 dni za odstop brez razloga</li>
       </ul>
@@ -77,6 +62,6 @@
   <span>Plačilo v tem prikazu ni aktivno — noben podatek se ne pošlje ali shrani.</span>
   <a href="/pages/spletni-tecaji.html" style="color:var(--accent)">Spletni tečaji na vaši strani →</a>
 </div></footer>
-<script src="assets/demo.js?v=20261205-tecaji"></script>
+<script src="assets/demo.js?v=20261205-tecaji2"></script>
 </body>
 </html>

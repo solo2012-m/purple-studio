@@ -1,7 +1,7 @@
 # Demo: spletni tečaj (SOLO.POV)
 
 Статический демо-пример платформы курса для страницы `/pages/spletni-tecaji.html`.
-Всё вымышлено: автор Tina Kovač, курс «Ličenje za vsak dan», ученики, продажи и цены.
+Всё вымышлено: автор «Ana Demo (izmišljena predavateljica)», курс «Ličenje za vsak dan», ученики, продажи и цены.
 
 ## Страницы
 - `index.html` — продающая страница курса: программа 12 уроков, 2 бесплатных превью, цена, FAQ.

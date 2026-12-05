@@ -495,6 +495,8 @@
     }
     h += '</div>';
     h += '<p class="result-note">' + esc(ui('resultNote')) + '</p>';
+    var tcLine = ui('quizTcLine');
+    if (tcLine) h += '<p class="result-note result-tcline">' + tcLine + '</p>';
     h += '<div class="mnav"><button type="button" class="link" onclick="SOLO.startQuiz()">' + esc(ui('start')) + '</button>';
     h += '<button type="button" class="link" onclick="SOLO.close()">' + esc(ui('close')) + '</button></div>';
     return h;
