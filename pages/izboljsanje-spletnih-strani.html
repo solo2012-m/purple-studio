@@ -74,15 +74,15 @@ window.__soloConsentDefaultSet = true;
         <div class="grid g2">
           <div class="field">
             <label data-i18n="improve.express.urlLabel">Naslov vaše spletne strani</label>
-            <input type="text" id="expressUrl" inputmode="url" placeholder="https://primer.si" data-i18n-ph="improve.express.urlPh">
+            <input type="text" id="expressUrl" data-clarity-mask="true" inputmode="url" placeholder="https://primer.si" data-i18n-ph="improve.express.urlPh">
           </div>
           <div class="field">
             <label data-i18n="improve.express.concernLabel">Kaj vas skrbi?</label>
-            <textarea id="expressConcern" rows="3" data-i18n-ph="improve.express.concernPh"></textarea>
+            <textarea id="expressConcern" data-clarity-mask="true" rows="3" data-i18n-ph="improve.express.concernPh"></textarea>
           </div>
           <div class="field">
             <label data-i18n="improve.express.emailLabel">E-pošta za odgovor</label>
-            <input type="email" id="expressEmail" inputmode="email" data-i18n-ph="improve.express.emailPh">
+            <input type="email" id="expressEmail" data-clarity-mask="true" inputmode="email" data-i18n-ph="improve.express.emailPh">
           </div>
         </div>
         <div class="qerr" id="expressErr"></div>
@@ -122,16 +122,16 @@ window.__soloConsentDefaultSet = true;
         <div class="grid g2">
           <div class="field">
             <label data-i18n="improve.request.siteLabel">Naslov strani</label>
-            <input type="text" id="reqUrl" inputmode="url" data-i18n-ph="improve.request.sitePh">
+            <input type="text" id="reqUrl" data-clarity-mask="true" inputmode="url" data-i18n-ph="improve.request.sitePh">
           </div>
           <div class="field">
             <label data-i18n="improve.request.emailLabel">E-pošta za odgovor</label>
-            <input type="email" id="reqEmail" data-i18n-ph="improve.request.emailPh">
+            <input type="email" id="reqEmail" data-clarity-mask="true" data-i18n-ph="improve.request.emailPh">
           </div>
         </div>
         <div class="field">
           <label data-i18n="improve.request.commentLabel">Opišite svoje želje</label>
-          <textarea id="reqComment" rows="3" data-i18n-ph="improve.request.commentPh"></textarea>
+          <textarea id="reqComment" data-clarity-mask="true" rows="3" data-i18n-ph="improve.request.commentPh"></textarea>
         </div>
         <label class="check"><input type="checkbox" id="reqConsent"><span data-i18n="improve.request.consent">Želim prejemati koristne nasvete in nove možnosti od SOLO.POV</span></label>
         <small class="consent-note" data-i18n="improve.request.consentNote">Občasno bomo pošiljali priporočila in novice. Odjava je mogoča kadarkoli.</small>
@@ -188,7 +188,7 @@ window.__soloConsentDefaultSet = true;
 <script src="../assets/app.js?v=20261205-tecaji2"></script>
 <script src="../assets/improve.js?v=20261104-stage2"></script>
 <script src="../assets/cursor.js?v=20261205-tecaji2"></script>
-<script src="/assets/consent.js?v=20261207-ads1" defer></script>
+<script src="/assets/consent.js?v=20261207-clarity1" defer></script>
 <script src="../assets/frame.js?v=20261028-frame2" defer></script>
 <script src="../assets/vendor/lenis.min.js?v=1.1.20" defer></script>
 <script src="../assets/motion.js?v=20261122" defer></script>

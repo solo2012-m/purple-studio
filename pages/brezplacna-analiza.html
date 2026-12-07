@@ -81,11 +81,11 @@ window.__soloConsentDefaultSet = true;
     <form id="anForm" novalidate>
       <div class="row">
         <label for="anUrl" data-i18n="an.lblUrl">Naslov vaše spletne strani</label>
-        <input id="anUrl" type="url" name="site" placeholder="https://vase-podjetje.si" required>
+        <input id="anUrl" data-clarity-mask="true" type="url" name="site" placeholder="https://vase-podjetje.si" required>
       </div>
       <div class="row">
         <label for="anEmail" data-i18n="an.lblEmail">Vaš e-poštni naslov</label>
-        <input id="anEmail" type="email" name="email" placeholder="ime@podjetje.si" required>
+        <input id="anEmail" data-clarity-mask="true" type="email" name="email" placeholder="ime@podjetje.si" required>
       </div>
       <div class="row" style="display:flex;gap:10px;align-items:flex-start">
         <input id="anConsent" type="checkbox" required style="margin-top:4px">
@@ -340,7 +340,7 @@ document.getElementById('anForm').addEventListener('submit', function (e) {
   });
 });
 </script>
-<script src="/assets/consent.js?v=20261207-ads1" defer></script>
+<script src="/assets/consent.js?v=20261207-clarity1" defer></script>
 <script src="../assets/vendor/lenis.min.js?v=1.1.20" defer></script>
 <script src="../assets/motion.js?v=20261122" defer></script>
 <script src="../assets/side-rays.js?v=20261203" defer></script>

@@ -283,11 +283,11 @@ window.__soloConsentDefaultSet = true;
     <form class="tc-form" id="tcForm" novalidate>
       <div class="row">
         <label for="tcName" data-i18n="form.name">Ime</label>
-        <input id="tcName" type="text" name="name" autocomplete="name" required>
+        <input id="tcName" data-clarity-mask="true" type="text" name="name" autocomplete="name" required>
       </div>
       <div class="row">
         <label for="tcEmail" data-i18n="form.email">E-pošta</label>
-        <input id="tcEmail" type="email" name="email" autocomplete="email" placeholder="ime@podjetje.si" required>
+        <input id="tcEmail" data-clarity-mask="true" type="email" name="email" autocomplete="email" placeholder="ime@podjetje.si" required>
       </div>
       <div class="row">
         <label data-i18n="form.hasSite">Ali že imate spletno stran?</label>
@@ -298,15 +298,15 @@ window.__soloConsentDefaultSet = true;
       </div>
       <div class="row" id="tcSiteRow" hidden>
         <label for="tcSite" data-i18n="form.siteUrl">Naslov strani</label>
-        <input id="tcSite" type="url" name="site" placeholder="https://vase-podjetje.si">
+        <input id="tcSite" data-clarity-mask="true" type="url" name="site" placeholder="https://vase-podjetje.si">
       </div>
       <div class="row">
         <label for="tcTopic" data-i18n="form.topic">O čem je vaš tečaj?</label>
-        <textarea id="tcTopic" name="topic" rows="3"></textarea>
+        <textarea id="tcTopic" data-clarity-mask="true" name="topic" rows="3"></textarea>
       </div>
       <div class="row">
         <label for="tcLessons" data-i18n="form.lessons">Približno koliko lekcij?</label>
-        <select id="tcLessons" name="lessons">
+        <select id="tcLessons" data-clarity-mask="true" name="lessons">
           <option value="">—</option>
           <option value="do 5" data-i18n="form.l1">do 5</option>
           <option value="6–15" data-i18n="form.l2">6–15</option>
@@ -466,7 +466,7 @@ window.__soloConsentDefaultSet = true;
 })();
 </script>
 <script src="../assets/cursor.js?v=20261205-tecaji2"></script>
-<script src="/assets/consent.js?v=20261207-ads1" defer></script>
+<script src="/assets/consent.js?v=20261207-clarity1" defer></script>
 <script src="../assets/vendor/lenis.min.js?v=1.1.20" defer></script>
 <script src="../assets/motion.js?v=20261122" defer></script>
 <script src="../assets/side-rays.js?v=20261203" defer></script>
