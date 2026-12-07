@@ -23,8 +23,10 @@ window.SOLO_CONFIG = {
   },
   analytics: {
     ga4: 'G-1CY1DLCCV9',
-    /* Meta Pixel ID (Events Manager). Prazen niz = pixel se ne nalaga. */
-    metaPixel: '1697308898638290'
+    /* Google Ads tag (gtag.js). Naloži se po soglasju v assets/consent.js. */
+    googleAds: 'AW-18616168440',
+    /* Meta Pixel ID (Events Manager), nabor podatkov »Solopov.si pixel«. Prazen niz = pixel se ne nalaga. */
+    metaPixel: '2502882293571816'
   },
   routes: {
     create:  'pages/izdelava-spletnih-strani.html',

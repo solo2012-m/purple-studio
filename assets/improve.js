@@ -182,6 +182,7 @@
       .then(function () {
         var n = document.getElementById('expressNotice');
         if (n) { n.hidden = false; n.innerHTML = '<p>' + esc(t('improve.express.ok')) + '</p>'; }
+        if (window.soloTrackLead) window.soloTrackLead('express');
         if (btn) { btn.disabled = false; btn.textContent = t('improve.express.btn'); }
       })
       .catch(function () {
@@ -287,7 +288,7 @@
     }
     improveBusy(true);
     window.soloSubmitLead(ep, lead).then(function () {
-      if (window.soloTrack) window.soloTrack('generate_lead', { form: 'improve' });
+      if (window.soloTrackLead) window.soloTrackLead('improve');
       improveBusy(false);
       showImproveResult(true, text);
     }).catch(function () {

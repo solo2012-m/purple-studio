@@ -1,22 +1,41 @@
-/* Solo.Pov — soglasje za piškotke + Google Analytics + Meta Pixel (naloži se šele po privolitvi) */
+/* Solo.Pov — soglasje za piškotke + Google Analytics/Google Ads + Meta Pixel
+   Naloži se šele po privolitvi. Pred privolitvijo velja Consent Mode v2 (denied). */
 (function () {
   var KEY = 'solo_consent_v1';
-  var cfg = window.SOLO_CONFIG || {};
-  var gaId = (cfg.analytics && cfg.analytics.ga4) || '';
-  var pixelId = (cfg.analytics && cfg.analytics.metaPixel) || '';
+  var cfg = window.SOLO_CONFIG || window.CONFIG || {};
+  var an = cfg.analytics || {};
+  var gaId = an.ga4 || 'G-1CY1DLCCV9';
+  var adsId = an.googleAds || 'AW-18616168440';
+  var pixelId = an.metaPixel || '2502882293571816';
   var lang = (document.documentElement.lang || 'sl').slice(0, 2);
 
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+  }
+  /* Consent Mode v2: privzeto zavrnjeno, dokler obiskovalec ne klikne »Sprejmi«. */
+  if (!window.__soloConsentDefaultSet) {
+    try {
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+    } catch (e) {}
+    window.__soloConsentDefaultSet = true;
+  }
+
   function loadGA() {
-    if (!gaId || window.__soloGaLoaded) return;
+    if (window.__soloGaLoaded) return;
     window.__soloGaLoaded = true;
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(adsId || gaId);
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', gaId, { anonymize_ip: true });
+    if (adsId) window.gtag('config', adsId, { anonymize_ip: true });
+    if (gaId) window.gtag('config', gaId, { anonymize_ip: true });
   }
 
   /* Meta Pixel: brez zahteve do Facebooka pred soglasjem. */
@@ -33,7 +52,21 @@
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('set', 'autoConfig', false, pixelId);
     window.fbq('init', pixelId, {}, { autoConfig: false });
+    window.fbq('consent', 'grant');
     window.fbq('track', 'PageView');
+  }
+
+  function grant() {
+    try {
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    } catch (e) {}
+    loadGA();
+    loadMeta();
   }
 
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -62,13 +95,13 @@
       if (!b) return;
       var ok = b.getAttribute('data-c') === '1';
       store(ok ? 'granted' : 'denied');
-      if (ok) { loadGA(); loadMeta(); }
+      if (ok) grant();
       d.remove();
     });
     document.body.appendChild(d);
   }
 
-  var FB_EVENTS = { generate_lead: 'Lead', quiz_start: 'QuizStart', click_telegram: 'Contact', click_email: 'Contact', click_phone: 'Contact' };
+  var FB_EVENTS = { quiz_start: 'QuizStart', click_telegram: 'Contact', click_email: 'Contact', click_phone: 'Contact', click_whatsapp: 'Contact' };
 
   window.soloTrack = function (name, params) {
     try {
@@ -86,16 +119,35 @@
     } catch (e) {}
   };
 
+  /* Konverzija »zahteva poslana« — kliči samo po uspešnem odgovoru strežnika, enkrat na oddajo. */
+  window.soloTrackLead = function (formName) {
+    try {
+      if (window.__soloGaLoaded && typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          'send_to': 'AW-18616168440/xNJqCLmt_cUdEPjf8KxF',
+          'value': 1.0,
+          'currency': 'EUR'
+        });
+      }
+    } catch (e) {}
+    try {
+      if (window.__soloFbLoaded && typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { content_name: formName || 'obrazec' });
+      }
+    } catch (e) {}
+  };
+
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(href)) { if (window.soloTrack) window.soloTrack('click_telegram', { form: 'telegram' }); }
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) { if (window.soloTrack) window.soloTrack('click_whatsapp', { form: 'whatsapp' }); }
+    else if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(href)) { if (window.soloTrack) window.soloTrack('click_telegram', { form: 'telegram' }); }
     else if (/^mailto:/i.test(href)) { if (window.soloTrack) window.soloTrack('click_email', { form: 'email' }); }
     else if (/^tel:/i.test(href)) { if (window.soloTrack) window.soloTrack('click_phone', { form: 'phone' }); }
   }, true);
 
-  if (stored() === 'granted') { loadGA(); loadMeta(); }
+  if (stored() === 'granted') { grant(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner);
   else banner();
 })();

@@ -254,7 +254,7 @@
     }
     if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
     window.soloSubmitLead(ep, lead).then(function () {
-      if (window.soloTrack) window.soloTrack('generate_lead', { form: 'ads' });
+      if (window.soloTrackLead) window.soloTrackLead('ads');
       showAdsResult(true, text);
     }).catch(function () {
       if (err) err.textContent = D().form.errSend;
