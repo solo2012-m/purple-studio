@@ -1,7 +1,7 @@
 /* Solo.Pov — stran Spletni tečaji: prevodi SL / RU / EN / DE */
 window.ST_I18N = {
   sl: {
-    'nav.home': 'Domov', 'nav.create': 'Izdelava', 'nav.improve': 'Izboljšave', 'nav.ai': 'AI in avtomatizacija', 'nav.tecaji': 'Tečaji',
+    'nav.home': 'Domov', 'nav.create': 'Izdelava', 'nav.improve': 'Izboljšave', 'nav.ai': 'AI in avtomatizacija', 'nav.tecaji': 'Tečaji', 'nav.blog': 'Blog',
     'hero.eyebrow': 'Spletni tečaji · Solo.Pov',
     'hero.h1': 'Prodajajte svoj tečaj na lastni spletni strani',
     'hero.lead': 'Pripravimo prodajno stran tečaja in zaprt portal za učence. Kupec plača s kartico, dostop prejme samodejno po e-pošti in lekcije gleda v svojem portalu. Brez mesečne naročnine platformi.',
@@ -117,7 +117,7 @@ window.ST_I18N = {
     'footer.more': 'Več o storitvi', 'footer.contact': 'Kontakt', 'footer.privacy': 'Politika zasebnosti', 'footer.terms': 'Pogoji poslovanja'
   },
   ru: {
-    'nav.home': 'Главная', 'nav.create': 'Создание сайтов', 'nav.improve': 'Улучшение', 'nav.ai': 'AI и автоматизация', 'nav.tecaji': 'Курсы',
+    'nav.home': 'Главная', 'nav.create': 'Создание сайтов', 'nav.improve': 'Улучшение', 'nav.ai': 'AI и автоматизация', 'nav.tecaji': 'Курсы', 'nav.blog': 'Блог',
     'hero.eyebrow': 'Онлайн-курсы · Solo.Pov',
     'hero.h1': 'Продавайте свой курс на собственном сайте',
     'hero.lead': 'Делаем продающую страницу курса и закрытый портал для учеников. Покупатель платит картой, доступ приходит автоматически на почту, уроки он смотрит в своём портале. Без ежемесячной подписки платформе.',
@@ -233,7 +233,7 @@ window.ST_I18N = {
     'footer.more': 'Об услуге', 'footer.contact': 'Контакт', 'footer.privacy': 'Политика конфиденциальности', 'footer.terms': 'Условия'
   },
   en: {
-    'nav.home': 'Home', 'nav.create': 'Websites', 'nav.improve': 'Improvements', 'nav.ai': 'AI and automation', 'nav.tecaji': 'Courses',
+    'nav.home': 'Home', 'nav.create': 'Websites', 'nav.improve': 'Improvements', 'nav.ai': 'AI and automation', 'nav.tecaji': 'Courses', 'nav.blog': 'Blog',
     'hero.eyebrow': 'Online courses · Solo.Pov',
     'hero.h1': 'Sell your course on your own website',
     'hero.lead': 'We build the course sales page and a closed portal for students. The buyer pays by card, receives access automatically by email and watches the lessons in their own portal. No monthly platform fee.',
@@ -349,7 +349,7 @@ window.ST_I18N = {
     'footer.more': 'About the service', 'footer.contact': 'Contact', 'footer.privacy': 'Privacy policy', 'footer.terms': 'Terms'
   },
   de: {
-    'nav.home': 'Start', 'nav.create': 'Websites', 'nav.improve': 'Verbesserung', 'nav.ai': 'KI und Automatisierung', 'nav.tecaji': 'Kurse',
+    'nav.home': 'Start', 'nav.create': 'Websites', 'nav.improve': 'Verbesserung', 'nav.ai': 'KI und Automatisierung', 'nav.tecaji': 'Kurse', 'nav.blog': 'Blog',
     'hero.eyebrow': 'Online-Kurse · Solo.Pov',
     'hero.h1': 'Verkaufen Sie Ihren Kurs auf Ihrer eigenen Website',
     'hero.lead': 'Wir erstellen die Verkaufsseite des Kurses und ein geschlossenes Portal für Teilnehmer. Der Käufer zahlt mit Karte, erhält den Zugang automatisch per E-Mail und sieht die Lektionen in seinem Portal. Keine monatliche Plattformgebühr.',
