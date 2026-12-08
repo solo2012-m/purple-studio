@@ -1,0 +1,83 @@
+/* Solo.Pov — mobilni meni (burger) za sirine <=980px.
+   Locen file: obstojeci style.css ostane nespremenjen. */
+
+.mnav-toggle{display:none;position:relative;flex:0 0 auto;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;width:44px;height:44px;
+  margin-left:2px;padding:0;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.mnav-toggle:hover{border-color:var(--accent)}
+.mnav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mnav-toggle span{display:block;width:20px;height:2px;border-radius:2px;
+  background:currentColor;transition:transform .2s ease,opacity .15s ease}
+.mnav-toggle[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
+.mnav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mnav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mnav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mnav-panel{position:absolute;left:0;right:0;top:100%;z-index:41;display:none;
+  background:#0B0B0D;border-bottom:1px solid var(--line);
+  box-shadow:0 34px 60px -30px #000;opacity:0;transform:translateY(-6px);
+  transition:opacity .18s ease,transform .18s ease;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mnav-panel.is-open{opacity:1;transform:none}
+.mnav-inner{padding:6px 18px calc(20px + env(safe-area-inset-bottom))}
+
+.mnav-list{display:flex;flex-direction:column}
+.mnav-list a{display:flex;align-items:center;min-height:52px;padding:0 2px;
+  border-bottom:1px solid rgba(255,255,255,.06);color:var(--ink);
+  font:500 17px/1.25 Inter,system-ui,-apple-system,sans-serif;
+  text-decoration:none;white-space:normal}
+.mnav-list a:last-child{border-bottom:0}
+.mnav-list a:hover,.mnav-list a:focus-visible{color:var(--accent)}
+.mnav-list a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mnav-list a[style]{position:relative}
+.mnav-list a[style]::after{content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent);margin-left:auto;flex:0 0 auto}
+
+.mnav-cta{margin-top:16px}
+.mnav-cta:empty{display:none}
+.mnav-panel .mnav-cta .btn,.mnav-panel .mnav-cta a.btn{display:inline-flex!important;width:100%;
+  padding:14px 18px;font-size:15px;align-items:center;justify-content:center}
+
+.mnav-lang-slot{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.mnav-lang-slot[hidden]{display:none}
+.mnav-lang-slot .langbox,.mnav-lang-slot .an-lang,.mnav-lang-slot .tc-lang{
+  display:flex;width:100%;gap:6px;margin:0;padding:0;border:0}
+.mnav-lang-slot button{flex:1 1 0;min-height:44px;border:1px solid var(--line);
+  border-radius:8px;background:transparent;color:var(--muted);
+  font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
+.mnav-lang-slot button:hover{color:var(--ink);border-color:var(--muted)}
+.mnav-lang-slot button.on{background:var(--accent);border-color:var(--accent);color:#111003}
+
+.mnav-scrim{position:fixed;inset:0;z-index:39;background:rgba(3,3,5,.62);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.mnav-scrim[hidden]{display:none}
+
+body.mnav-open{overflow:hidden}
+/* Soglasje za piškotke naj med odprtim menijem ne prekriva spodnjih gumbov. */
+body.mnav-open [role="dialog"][aria-label="Cookies"]{display:none!important}
+
+@media(max-width:980px){
+  .mnav-ready header{z-index:60}
+  .mnav-ready .hdr > nav{display:none!important}
+  .mnav-panel .mnav-list{display:flex!important}
+  .mnav-ready .hdr{gap:12px}
+  .mnav-ready .hdr > .langbox,
+  .mnav-ready .hdr > .an-lang,
+  .mnav-ready .hdr > .tc-lang{display:none!important}
+  .mnav-ready .hdr > .btn:not(.ghost){display:none!important}
+  .mnav-ready .hdr > .mnav-toggle{display:inline-flex;margin-left:auto}
+  .mnav-ready .hdr > .btn.ghost{margin-left:0}
+  .mnav-panel{display:block}
+}
+
+@media(max-width:560px){
+  .mnav-ready .hdr{padding:14px 0;gap:10px}
+  .mnav-ready .logo img{height:38px}
+  .mnav-inner{padding-left:16px;padding-right:16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .mnav-toggle span,.mnav-panel{transition:none}
+}
