@@ -666,7 +666,8 @@
     }
     if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
     window.soloSubmitLead(ep, lead || { lang: lang, text: text }).then(function () {
-      var kind = (lead && lead.type === 'quiz') ? 'anketa' : 'kontakt';
+      var quizKind = (window.SOLO_LEAD_KIND && lead && lead.type === 'quiz') ? window.SOLO_LEAD_KIND : 'anketa';
+      var kind = (lead && lead.type === 'quiz') ? quizKind : 'kontakt';
       if (window.soloTrackLead) window.soloTrackLead(kind);
       setModal(sentHtml());
     }).catch(function () {
