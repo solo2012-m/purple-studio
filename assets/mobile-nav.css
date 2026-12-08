@@ -53,6 +53,8 @@
 .mnav-scrim{position:fixed;inset:0;z-index:39;background:rgba(3,3,5,.62);
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .mnav-scrim[hidden]{display:none}
+/* Zaprta plošča ne sme ostati v postavitvi (sicer lovi tipe pod sabo). */
+.mnav-panel[hidden]{display:none!important}
 
 body.mnav-open{overflow:hidden}
 /* Soglasje za piškotke naj med odprtim menijem ne prekriva spodnjih gumbov. */
