@@ -72,9 +72,11 @@
     var p = document.querySelectorAll('[data-i18n-ph]');
     for (var q = 0; q < p.length; q++) { var pv = t(p[q].getAttribute('data-i18n-ph')); if (p[q].getAttribute('placeholder') !== pv) p[q].setAttribute('placeholder', pv); }
     var pm = (window.SOLO_PAGE_META && window.SOLO_PAGE_META[lang]) || null;
-    document.title = (pm && pm.title) || t('meta.title');
-    var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', (pm && pm.desc) || t('meta.desc'));
+    if (pm) {
+      if (pm.title) document.title = pm.title;
+      var md = document.querySelector('meta[name="description"]');
+      if (md && pm.desc) md.setAttribute('content', pm.desc);
+    }
     var b = document.querySelectorAll('[data-lang-btn]');
     for (var k = 0; k < b.length; k++) b[k].classList.toggle('on', b[k].getAttribute('data-lang-btn') === lang);
     var r = document.querySelectorAll('[data-route]');
