@@ -37,7 +37,11 @@ window.__soloConsentDefaultSet = true;
 .an-card .row{margin:0 0 16px}
 .an-card .btn{width:100%;margin-top:6px;padding:16px 20px;font-size:16px}
 .an-note{color:var(--muted);font-size:13px;margin-top:12px}
-.an-err{color:#ff8a8a;font-size:14px;margin:12px 0 0}
+.an-err{color:#ff8a8a;font-size:14px;line-height:1.45;font-weight:500;margin:0 0 12px}
+.an-card input.is-invalid{border-color:#ff8a8a!important;box-shadow:0 0 0 3px rgba(255,138,138,.18)}
+.an-card input[type=checkbox].is-invalid{outline:2px solid #ff8a8a;outline-offset:3px}
+.an-alt{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.an-alt a{color:var(--accent);white-space:nowrap}
 .an-list{display:grid;gap:12px;margin:18px 0 0}
 .an-list div{border-left:2px solid var(--accent);padding-left:14px;color:var(--muted);font-size:15px}
 .an-list b{color:var(--ink)}
@@ -93,9 +97,10 @@ window.__soloConsentDefaultSet = true;
         <input id="anConsent" type="checkbox" required style="margin-top:4px">
         <label for="anConsent" style="text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--muted)" data-i18n="an.consent">Strinjam se, da se moji podatki uporabijo za pripravo analize in odgovor. Podatkov ne posredujemo tretjim osebam.</label>
       </div>
-      <button class="btn" type="submit" id="anBtn" data-i18n="an.btn">Pošljite zahtevo za brezplačno analizo</button>
       <p class="an-err" id="anErr" role="alert" hidden></p>
+      <button class="btn" type="submit" id="anBtn" data-i18n="an.btn">Pošljite zahtevo za brezplačno analizo</button>
       <p class="an-note" data-i18n="an.note">Povzetek pošljemo na e-pošto v enem delovnem dnevu. Brez telefonskih klicev in brez obveznosti.</p>
+      <p class="an-alt" id="anAlt" hidden></p>
       <div class="an-ok" id="anOk" data-i18n="an.ok">Hvala! Analizo pripravljamo — odgovor boste prejeli na vaš e-poštni naslov.</div>
     </form>
   </section>
@@ -153,6 +158,10 @@ var AN_I18N = {
     'an.i5': '<b>Pravna osnova</b> — politika zasebnosti, piškotki, podatki o podjetju.',
     'footer.privacy': 'Zasebnost', 'footer.terms': 'Pogoji',
     'form.fill': 'Izpolnite vsa polja', 'form.sending': 'Pošiljam…',
+    'form.errUrlMissing': 'Vnesite naslov spletne strani.',
+    'form.errEmailMissing': 'Vnesite e-poštni naslov, na katerega pošljemo analizo.',
+    'form.errConsent': 'Potrdite soglasje za obdelavo podatkov (potrditveno polje pod e-pošto).',
+    'an.alt': 'Vam je lažje pisati?',
     'form.errUrl': 'Vnesite veljaven naslov spletne strani, npr. https://vase-podjetje.si.',
     'form.errEmail': 'Vnesite veljaven e-poštni naslov.',
     'form.errSend': 'Pošiljanje ni uspelo. Preverite povezavo in poskusite znova.',
@@ -179,6 +188,10 @@ var AN_I18N = {
     'an.i5': '<b>Правовая основа</b> — политика конфиденциальности, cookie, данные компании.',
     'footer.privacy': 'Конфиденциальность', 'footer.terms': 'Условия',
     'form.fill': 'Заполните все поля', 'form.sending': 'Отправляю…',
+    'form.errUrlMissing': 'Укажите адрес сайта.',
+    'form.errEmailMissing': 'Укажите e-mail, на который пришлём анализ.',
+    'form.errConsent': 'Отметьте согласие на обработку данных (галочка под e-mail).',
+    'an.alt': 'Проще написать?',
     'form.errUrl': 'Укажите корректный адрес сайта, например https://vash-sait.ru.',
     'form.errEmail': 'Укажите корректный e-mail.',
     'form.errSend': 'Не удалось отправить. Проверьте соединение и попробуйте ещё раз.',
@@ -205,6 +218,10 @@ var AN_I18N = {
     'an.i5': '<b>Legal basics</b> — privacy policy, cookies, company details.',
     'footer.privacy': 'Privacy', 'footer.terms': 'Terms',
     'form.fill': 'Please fill in all fields', 'form.sending': 'Sending…',
+    'form.errUrlMissing': 'Enter your website address.',
+    'form.errEmailMissing': 'Enter the email address we should send the check to.',
+    'form.errConsent': 'Please tick the consent box to allow us to process your data.',
+    'an.alt': 'Prefer to write to us?',
     'form.errUrl': 'Enter a valid website address, e.g. https://your-company.com.',
     'form.errEmail': 'Enter a valid email address.',
     'form.errSend': 'Sending failed. Check your connection and try again.',
@@ -231,6 +248,10 @@ var AN_I18N = {
     'an.i5': '<b>Rechtliche Grundlagen</b> — Datenschutzerklärung, Cookies, Unternehmensangaben.',
     'footer.privacy': 'Datenschutz', 'footer.terms': 'Bedingungen',
     'form.fill': 'Bitte füllen Sie alle Felder aus', 'form.sending': 'Wird gesendet…',
+    'form.errUrlMissing': 'Geben Sie die Adresse Ihrer Website ein.',
+    'form.errEmailMissing': 'Geben Sie die E-Mail-Adresse an, an die wir die Analyse senden.',
+    'form.errConsent': 'Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung (Kästchen unter der E-Mail).',
+    'an.alt': 'Lieber schreiben?',
     'form.errUrl': 'Geben Sie eine gültige Website-Adresse ein, z. B. https://ihr-unternehmen.de.',
     'form.errEmail': 'Geben Sie eine gültige E-Mail-Adresse ein.',
     'form.errSend': 'Senden fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
@@ -275,6 +296,21 @@ document.getElementById('year').textContent = new Date().getFullYear();
   if (wa && a) { a.href = wa; a.hidden = false; }
 })();
 
+/* Alternativna pot: za tiste, ki ne želijo vpisati e-pošte. Prikaže se samo, če je kje v configu povezava. */
+(function () {
+  var c = (window.SOLO_CONFIG && SOLO_CONFIG.contact) || {};
+  var box = document.getElementById('anAlt');
+  if (!box) return;
+  var links = [];
+  if (c.messenger) links.push('<a href="' + c.messenger + '" target="_blank" rel="noopener">Messenger</a>');
+  if (c.whatsapp) links.push('<a href="' + c.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a>');
+  if (c.telegram) links.push('<a href="' + c.telegram + '" target="_blank" rel="noopener">Telegram</a>');
+  if (c.email) links.push('<a href="mailto:' + c.email + '">' + c.email + '</a>');
+  if (!links.length) return;
+  box.innerHTML = (D['an.alt'] || '') + ' ' + links.join(' · ');
+  box.hidden = false;
+})();
+
 /* Preklop jezika: zapomnimo izbiro (kot na domači strani) in znova naložimo stran. */
 Array.prototype.forEach.call(document.querySelectorAll('.an-lang button'), function (b) {
   var l = b.getAttribute('data-l');
@@ -300,25 +336,68 @@ Array.prototype.forEach.call(document.querySelectorAll('.an-hdr nav a, .an-hdr .
   if (q && f) { f.value = /^https?:\/\//i.test(q) ? q : 'https://' + q; }
 })();
 
-document.getElementById('anForm').addEventListener('submit', function (e) {
+var anFormEl = document.getElementById('anForm');
+var anErrField = null;
+function anClearInvalid() {
+  Array.prototype.forEach.call(anFormEl.querySelectorAll('.is-invalid'), function (x) {
+    x.classList.remove('is-invalid');
+    x.removeAttribute('aria-invalid');
+  });
+}
+function anFail(msg, field, reason) {
+  var err = document.getElementById('anErr');
+  err.textContent = msg;
+  err.hidden = false;
+  anClearInvalid();
+  anErrField = field || null;
+  if (field) {
+    field.classList.add('is-invalid');
+    field.setAttribute('aria-invalid', 'true');
+    try { field.focus({ preventScroll: true }); } catch (x) { try { field.focus(); } catch (y) {} }
+  }
+  try { err.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { try { err.scrollIntoView(); } catch (y) {} }
+  if (window.soloFormError) window.soloFormError('brezplacna-analiza', reason);
+}
+Array.prototype.forEach.call(['anUrl', 'anEmail', 'anConsent'], function (id) {
+  var f = document.getElementById(id);
+  if (!f) return;
+  function clearInv() {
+    /* Izbriši samo napako tega polja; blur sosednjega polja napake ne sme pobrisati. */
+    if (anErrField !== f) return;
+    f.classList.remove('is-invalid');
+    f.removeAttribute('aria-invalid');
+    var e = document.getElementById('anErr');
+    e.hidden = true; e.textContent = '';
+    anErrField = null;
+  }
+  f.addEventListener('input', clearInv);
+  f.addEventListener('change', clearInv);
+});
+
+anFormEl.addEventListener('submit', function (e) {
   e.preventDefault();
-  var url = document.getElementById('anUrl').value.trim();
-  var email = document.getElementById('anEmail').value.trim();
-  var ok = document.getElementById('anConsent').checked;
+  var urlEl = document.getElementById('anUrl');
+  var emailEl = document.getElementById('anEmail');
+  var consEl = document.getElementById('anConsent');
+  var url = urlEl.value.trim();
+  var email = emailEl.value.trim();
+  var ok = consEl.checked;
   var btn = document.getElementById('anBtn');
   var err = document.getElementById('anErr');
   if (btn.disabled) return;
-  err.hidden = true; err.textContent = '';
-  if (!url || !email || !ok) { err.textContent = D['form.fill']; err.hidden = false; return; }
+  err.hidden = true; err.textContent = ''; anClearInvalid(); anErrField = null;
+  if (!url) return anFail(D['form.errUrlMissing'], urlEl, 'empty_url');
   if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
   if (!/^https?:\/\/([a-z0-9-]+\.)+[a-z]{2,63}(:\d{1,5})?([\/?#][^\s]*)?$/i.test(url)) {
-    err.textContent = D['form.errUrl']; err.hidden = false; return;
+    return anFail(D['form.errUrl'], urlEl, 'bad_url');
   }
+  if (!email) return anFail(D['form.errEmailMissing'], emailEl, 'empty_email');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    err.textContent = D['form.errEmail']; err.hidden = false; return;
+    return anFail(D['form.errEmail'], emailEl, 'bad_email');
   }
+  if (!ok) return anFail(D['form.errConsent'], consEl, 'no_consent');
   var ep = (window.SOLO_CONFIG && SOLO_CONFIG.crm && SOLO_CONFIG.crm.endpoint) || '';
-  if (!ep) { err.textContent = D['form.errSend']; err.hidden = false; return; }
+  if (!ep) { err.textContent = D['form.errSend']; err.hidden = false; if (window.soloFormError) window.soloFormError('brezplacna-analiza', 'send_failed'); return; }
   btn.disabled = true; btn.textContent = D['form.sending'];
   var nowIso = new Date().toISOString();
   var payload = {
@@ -339,10 +418,12 @@ document.getElementById('anForm').addEventListener('submit', function (e) {
   }).catch(function () {
     btn.disabled = false; btn.textContent = D['an.btn'];
     err.textContent = D['form.errSend']; err.hidden = false;
+    try { err.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {}
+    if (window.soloFormError) window.soloFormError('brezplacna-analiza', 'send_failed');
   });
 });
 </script>
-<script src="/assets/consent.js?v=20261207-clarity1" defer></script>
+<script src="/assets/consent.js?v=20261211-formerr1" defer></script>
 <script src="../assets/vendor/lenis.min.js?v=1.1.20" defer></script>
 <script src="../assets/motion.js?v=20261122" defer></script>
 <script src="../assets/side-rays.js?v=20261203" defer></script>

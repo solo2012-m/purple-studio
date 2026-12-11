@@ -156,6 +156,22 @@
     } catch (e) {}
   };
 
+  /* Napake obrazcev: v analitiko gre samo ime obrazca in razlog, nikoli vneseni podatki. */
+  window.soloFormError = function (formName, reason) {
+    reason = reason || 'unknown';
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'form_error', { form: formName || 'obrazec', reason: reason });
+      }
+    } catch (e) {}
+    try {
+      if (typeof window.clarity === 'function') {
+        window.clarity('event', 'form_error_' + reason);
+        window.clarity('set', 'form_error', reason);
+      }
+    } catch (e) {}
+  };
+
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
