@@ -281,9 +281,8 @@
     if (window.soloFormError) window.soloFormError(formName, reason);
     if (window.soloPartialLead && reason !== 'send_failed') {
       var site = (el('siteUrl') && el('siteUrl').value.trim()) || quiz.url || '';
-      var src = el('planEmail') || el('c-contact');
-      var v = src ? src.value.trim() : '';
-      window.soloPartialLead({ form: formName, reason: reason, siteUrl: site, email: emailValid(v) ? v : '' });
+      /* Kviz in kontakt: nepopolna zahteva brez e-pošte, Telegrama in telefona. */
+      window.soloPartialLead({ form: formName, reason: reason, siteUrl: site });
     }
   }
 

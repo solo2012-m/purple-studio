@@ -67,6 +67,10 @@
       utm: window.soloUtm(), referrer: window.soloReferrer()
     };
     if (opts.email) payload.email = opts.email;
+    /* Kviz in kontakt: tudi če poklicatelj posreduje kontakt, ga ne pošljemo. */
+    if (payload.form === 'kviz' || payload.form === 'kontakt') {
+      delete payload.email; delete payload.contact; delete payload.telegram; delete payload.phone;
+    }
     /* Napaka pri beleženju ne sme blokirati obrazca. */
     return window.soloSubmitLead(ep, payload, 8000).catch(function () { return null; });
   };
