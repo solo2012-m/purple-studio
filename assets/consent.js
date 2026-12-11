@@ -194,6 +194,8 @@
         var el = list[i];
         var type = (el.getAttribute('type') || '').toLowerCase();
         if (type === 'checkbox' || type === 'radio' || type === 'hidden' || type === 'submit' || type === 'button') continue;
+        /* Polje z izrecnim dovoljenjem (npr. naslov strani) ostane vidno v Clarity. */
+        if (el.getAttribute('data-clarity-unmask') === 'true') { el.removeAttribute('data-clarity-mask'); continue; }
         el.setAttribute('data-clarity-mask', 'true');
       }
     } catch (e) {}

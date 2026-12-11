@@ -267,6 +267,36 @@
   function ui(k) { var u = quizPack().ui || {}; return u[k] || ''; }
   function fmt(s, vars) { if (!s) return ''; for (var k in vars) if (vars.hasOwnProperty(k)) s = s.split('{' + k + '}').join(vars[k]); return s; }
 
+  /* Napaka v vprašalniku: vidno besedilo, rdeča obroba polja, fokus, skrol in meritev napake. */
+  function qFail(errEl, fieldEl, reason, formName) {
+    var key = (reason === 'bad_url' || reason === 'empty_url') ? 'urlErr' : (reason === 'send_failed' ? 'sendErr' : 'emailErr');
+    if (errEl) { errEl.textContent = ui(key); errEl.hidden = false; }
+    if (fieldEl) {
+      fieldEl.classList.add('is-invalid');
+      fieldEl.setAttribute('aria-invalid', 'true');
+      try { fieldEl.focus({ preventScroll: true }); } catch (e) { try { fieldEl.focus(); } catch (e2) {} }
+    }
+    var tgt = errEl || fieldEl;
+    if (tgt) { try { tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e3) { try { tgt.scrollIntoView(); } catch (e4) {} } }
+    if (window.soloFormError) window.soloFormError(formName, reason);
+    if (window.soloPartialLead && reason !== 'send_failed') {
+      var site = (el('siteUrl') && el('siteUrl').value.trim()) || quiz.url || '';
+      var src = el('planEmail') || el('c-contact');
+      var v = src ? src.value.trim() : '';
+      window.soloPartialLead({ form: formName, reason: reason, siteUrl: site, email: emailValid(v) ? v : '' });
+    }
+  }
+
+  /* Ko obiskovalec začne popravljati polje, obroba in sporočilo izgineta. */
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('is-invalid')) return;
+    t.classList.remove('is-invalid');
+    t.removeAttribute('aria-invalid');
+    var box = t.id === 'siteUrl' ? el('urlErr') : (t.id === 'c-contact' ? el('contactErr') : el('emailErr'));
+    if (box) { box.textContent = ''; box.hidden = true; }
+  }, true);
+
   function startQuiz(branch) {
     quiz = { open: false, branch: (branch && quizPack().branches[branch]) ? branch : null, step: 0, answers: {}, url: '', mode: 'quiz' };
     if (window.soloTrack) window.soloTrack('quiz_start', { branch: quiz.branch || '' });
@@ -416,8 +446,8 @@
     var inp = el('siteUrl');
     var raw = inp ? inp.value : '';
     var v = normalizeUrl(raw);
-    var err = el('urlErr');
-    if (!validUrl(v)) { if (err) err.textContent = ui('urlErr'); return; }
+    if (!v) { quiz.url = ''; next(); return; }
+    if (!validUrl(v)) { qFail(el('urlErr'), inp, 'bad_url', 'kviz'); return; }
     quiz.url = v;
     next();
   }
@@ -542,7 +572,7 @@
     var inp = el('planEmail'), err = el('emailErr');
     var raw = inp ? inp.value.replace(/^\s+|\s+$/g, '') : '';
     var kind = contactKind(raw);
-    if (!kind) { if (err) err.textContent = ui('emailErr'); return; }
+    if (!kind) { qFail(err, inp, raw ? 'bad_email' : 'empty_email', 'kviz'); return; }
     quiz.contactKind = kind;
     var email = kind === 'email' ? raw : '';
     var contact = kind === 'email' ? raw : (kind === 'telegram' ? 'Telegram: ' + (raw.charAt(0) === '@' ? raw : '@' + raw.replace(/^https?:\/\/t\.me\//i, '')) : 'WhatsApp: ' + raw);
@@ -663,7 +693,7 @@
     var btn = el(isContact ? 'contactBtn' : 'planBtn');
     if (btn && btn.disabled) return;
     if (!ep || typeof window.soloSubmitLead !== 'function') {
-      if (err) err.textContent = ui('sendErr');
+      qFail(err, null, 'send_failed', isContact ? 'kontakt' : 'kviz');
       return;
     }
     if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
@@ -675,8 +705,7 @@
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
       if (err) {
-        err.textContent = ui('sendErr');
-        err.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        qFail(err, el(isContact ? 'c-contact' : 'planEmail'), 'send_failed', isContact ? 'kontakt' : 'kviz');
       } else {
         setModal(notReadyHtml(text));
       }
@@ -688,7 +717,7 @@
   }
   function contactFormHtml() {
     var h = '<div class="qnum">SOLO.POV</div><div class="qtitle">' + esc(t('cta.talk')) + '</div>';
-    h += '<form id="contactForm" onsubmit="return SOLO.submitContact(event)">';
+    h += '<form id="contactForm" novalidate onsubmit="return SOLO.submitContact(event)">';
     h += field('c-business', 'quiz.f.business', 'quiz.f.business.ph', false);
     h += field('c-contact', 'quiz.f.contact', 'quiz.f.contact.ph', true);
     h += '<div class="field"><label>' + esc(t('quiz.f.notes')) + '</label><textarea rows="4" id="c-notes" data-i18n-ph="quiz.f.notes.ph"></textarea></div>';
@@ -700,9 +729,9 @@
   function val(id) { var e = el(id); return e ? e.value.replace(/^\s+|\s+$/g, '') : ''; }
   function submitContact(e) {
     e.preventDefault();
-    var f = el('contactForm');
-    if (f && !f.checkValidity()) { f.reportValidity(); return false; }
     var cBusiness = val('c-business'), cNotes = val('c-notes'), cContact = val('c-contact');
+    if (!cContact) { qFail(el('contactErr'), el('c-contact'), 'empty_email', 'kontakt'); return false; }
+    if (!contactKind(cContact)) { qFail(el('contactErr'), el('c-contact'), 'bad_email', 'kontakt'); return false; }
     var noteLines = [];
     if (cBusiness) noteLines.push((lang === 'ru' ? 'Бизнес' : 'Dejavnost') + ': ' + cBusiness);
     if (cNotes) noteLines.push((lang === 'ru' ? 'Пожелания' : 'Želje') + ': ' + cNotes);

@@ -39,7 +39,8 @@ window.__soloConsentDefaultSet = true;
 .an-note{color:var(--muted);font-size:13px;margin-top:12px}
 .an-err{color:#ff8a8a;font-size:14px;line-height:1.45;font-weight:500;margin:0 0 12px}
 .an-card input.is-invalid{border-color:#ff8a8a!important;box-shadow:0 0 0 3px rgba(255,138,138,.18)}
-.an-card input[type=checkbox].is-invalid{outline:2px solid #ff8a8a;outline-offset:3px}
+.an-consent{font-size:12.5px;line-height:1.45;color:var(--muted);margin:12px 0 0}
+.an-consent a{color:var(--accent);white-space:nowrap}
 .an-alt{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .an-alt a{color:var(--accent);white-space:nowrap}
 .an-list{display:grid;gap:12px;margin:18px 0 0}
@@ -87,18 +88,15 @@ window.__soloConsentDefaultSet = true;
     <form id="anForm" novalidate>
       <div class="row">
         <label for="anUrl" data-i18n="an.lblUrl">Naslov vaše spletne strani</label>
-        <input id="anUrl" data-clarity-mask="true" type="url" name="site" placeholder="https://vase-podjetje.si" required>
+        <input id="anUrl" data-clarity-unmask="true" type="url" name="site" placeholder="https://vase-podjetje.si" required>
       </div>
       <div class="row">
         <label for="anEmail" data-i18n="an.lblEmail">Vaš e-poštni naslov</label>
         <input id="anEmail" data-clarity-mask="true" type="email" name="email" placeholder="ime@podjetje.si" required>
       </div>
-      <div class="row" style="display:flex;gap:10px;align-items:flex-start">
-        <input id="anConsent" type="checkbox" required style="margin-top:4px">
-        <label for="anConsent" style="text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--muted)" data-i18n="an.consent">Strinjam se, da se moji podatki uporabijo za pripravo analize in odgovor. Podatkov ne posredujemo tretjim osebam.</label>
-      </div>
       <p class="an-err" id="anErr" role="alert" hidden></p>
       <button class="btn" type="submit" id="anBtn" data-i18n="an.btn">Pošljite zahtevo za brezplačno analizo</button>
+      <p class="an-consent"><span data-i18n="an.privNote">Z oddajo zahteve se strinjate, da vaše podatke uporabimo samo za pripravo analize in odgovor.</span> <a href="/pages/zasebnost.html" target="_blank" rel="noopener" data-i18n="an.privLink">Politika zasebnosti</a></p>
       <p class="an-note" data-i18n="an.note">Povzetek pošljemo na e-pošto v enem delovnem dnevu. Brez telefonskih klicev in brez obveznosti.</p>
       <p class="an-alt" id="anAlt" hidden></p>
       <div class="an-ok" id="anOk" data-i18n="an.ok">Hvala! Analizo pripravljamo — odgovor boste prejeli na vaš e-poštni naslov.</div>
@@ -134,7 +132,7 @@ window.__soloConsentDefaultSet = true;
 </footer>
 
 <script src="../assets/config.js?v=20261122-motion"></script>
-<script src="../assets/lead-submit.js?v=20261119-konv3"></script>
+<script src="../assets/lead-submit.js?v=20261211-konv4"></script>
 <script>
 var AN_I18N = {
   sl: {
@@ -146,7 +144,8 @@ var AN_I18N = {
     'an.lead': 'Vnesite naslov spletne strani. Preverimo hitrost, mobilno prilagoditev, varnost, osnovno SEO in ali lahko obiskovalec sploh odda povpraševanje. Rezultat: tri stvari, ki jih je najprej smiselno popraviti, in predlog naslednjega koraka.',
     'an.lblUrl': 'Naslov vaše spletne strani',
     'an.lblEmail': 'Vaš e-poštni naslov',
-    'an.consent': 'Strinjam se, da se moji podatki uporabijo za pripravo analize in odgovor. Podatkov ne posredujemo tretjim osebam.',
+    'an.privNote': 'Z oddajo zahteve se strinjate, da vaše podatke uporabimo samo za pripravo analize in odgovor.',
+    'an.privLink': 'Politika zasebnosti',
     'an.btn': 'Pošljite zahtevo za brezplačno analizo',
     'an.note': 'Povzetek pošljemo na e-pošto v enem delovnem dnevu. Brez telefonskih klicev in brez obveznosti.',
     'an.ok': 'Hvala! Analizo pripravljamo. Tri najpomembnejše popravke vam pošljemo na e-pošto v enem delovnem dnevu. Če sporočila ne vidite, preverite mapo z neželeno pošto.',
@@ -160,7 +159,6 @@ var AN_I18N = {
     'form.fill': 'Izpolnite vsa polja', 'form.sending': 'Pošiljam…',
     'form.errUrlMissing': 'Vnesite naslov spletne strani.',
     'form.errEmailMissing': 'Vnesite e-poštni naslov, na katerega pošljemo analizo.',
-    'form.errConsent': 'Potrdite soglasje za obdelavo podatkov (potrditveno polje pod e-pošto).',
     'an.alt': 'Vam je lažje pisati?',
     'form.errUrl': 'Vnesite veljaven naslov spletne strani, npr. https://vase-podjetje.si.',
     'form.errEmail': 'Vnesite veljaven e-poštni naslov.',
@@ -176,7 +174,8 @@ var AN_I18N = {
     'an.lead': 'Введите адрес сайта. Проверим скорость, мобильную версию, безопасность, базовое SEO и может ли посетитель оставить заявку. Результат: три вещи, которые стоит исправить в первую очередь, и предложение следующего шага.',
     'an.lblUrl': 'Адрес вашего сайта',
     'an.lblEmail': 'Почта для ответа',
-    'an.consent': 'Согласен, что мои данные используют для подготовки анализа и ответа. Данные не передаём третьим лицам.',
+    'an.privNote': 'Отправляя заявку, вы соглашаетесь, что ваши данные используем только для подготовки анализа и ответа.',
+    'an.privLink': 'Политика конфиденциальности',
     'an.btn': 'Отправить на анализ',
     'an.note': 'Краткий отчёт пришлём на почту в течение рабочего дня. Без звонков и обязательств.',
     'an.ok': 'Спасибо! Готовим анализ. Три главные правки пришлём на e-mail в течение одного рабочего дня. Если письма нет, проверьте папку «Спам».',
@@ -190,7 +189,6 @@ var AN_I18N = {
     'form.fill': 'Заполните все поля', 'form.sending': 'Отправляю…',
     'form.errUrlMissing': 'Укажите адрес сайта.',
     'form.errEmailMissing': 'Укажите e-mail, на который пришлём анализ.',
-    'form.errConsent': 'Отметьте согласие на обработку данных (галочка под e-mail).',
     'an.alt': 'Проще написать?',
     'form.errUrl': 'Укажите корректный адрес сайта, например https://vash-sait.ru.',
     'form.errEmail': 'Укажите корректный e-mail.',
@@ -206,7 +204,8 @@ var AN_I18N = {
     'an.lead': 'Enter your website address. We check speed, the mobile version, security, basic SEO and whether a visitor can actually send an inquiry. Result: the three things worth fixing first and a suggested next step.',
     'an.lblUrl': 'Your website address',
     'an.lblEmail': 'Your email address',
-    'an.consent': 'I agree that my data is used to prepare the check and reply. We do not share data with third parties.',
+    'an.privNote': 'By submitting the request you agree that we use your data only to prepare the analysis and reply.',
+    'an.privLink': 'Privacy policy',
     'an.btn': 'Request a free check',
     'an.note': 'We send the summary by email within one business day. No phone calls, no obligation.',
     'an.ok': 'Thank you! We are preparing your check. We will email you the three most important fixes within one business day. If you don\'t see our email, please check your spam folder.',
@@ -220,7 +219,6 @@ var AN_I18N = {
     'form.fill': 'Please fill in all fields', 'form.sending': 'Sending…',
     'form.errUrlMissing': 'Enter your website address.',
     'form.errEmailMissing': 'Enter the email address we should send the check to.',
-    'form.errConsent': 'Please tick the consent box to allow us to process your data.',
     'an.alt': 'Prefer to write to us?',
     'form.errUrl': 'Enter a valid website address, e.g. https://your-company.com.',
     'form.errEmail': 'Enter a valid email address.',
@@ -236,7 +234,8 @@ var AN_I18N = {
     'an.lead': 'Geben Sie die Adresse Ihrer Website ein. Wir prüfen Geschwindigkeit, mobile Version, Sicherheit, SEO-Grundlagen und ob ein Besucher überhaupt eine Anfrage senden kann. Ergebnis: die drei Punkte, die sich zuerst zu verbessern lohnen, und ein Vorschlag für den nächsten Schritt.',
     'an.lblUrl': 'Adresse Ihrer Website',
     'an.lblEmail': 'Ihre E-Mail-Adresse',
-    'an.consent': 'Ich bin einverstanden, dass meine Daten für die Analyse und die Antwort verwendet werden. Wir geben keine Daten an Dritte weiter.',
+    'an.privNote': 'Mit dem Absenden der Anfrage stimmen Sie zu, dass wir Ihre Daten nur zur Erstellung der Analyse und für die Antwort verwenden.',
+    'an.privLink': 'Datenschutzerklärung',
     'an.btn': 'Kostenlose Analyse anfordern',
     'an.note': 'Die Zusammenfassung senden wir innerhalb eines Werktags per E-Mail. Ohne Anrufe und unverbindlich.',
     'an.ok': 'Vielen Dank! Wir bereiten die Analyse vor. Die drei wichtigsten Korrekturen senden wir Ihnen innerhalb eines Werktags per E-Mail. Falls Sie keine E-Mail sehen, prüfen Sie bitte den Spam-Ordner.',
@@ -250,7 +249,6 @@ var AN_I18N = {
     'form.fill': 'Bitte füllen Sie alle Felder aus', 'form.sending': 'Wird gesendet…',
     'form.errUrlMissing': 'Geben Sie die Adresse Ihrer Website ein.',
     'form.errEmailMissing': 'Geben Sie die E-Mail-Adresse an, an die wir die Analyse senden.',
-    'form.errConsent': 'Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung (Kästchen unter der E-Mail).',
     'an.alt': 'Lieber schreiben?',
     'form.errUrl': 'Geben Sie eine gültige Website-Adresse ein, z. B. https://ihr-unternehmen.de.',
     'form.errEmail': 'Geben Sie eine gültige E-Mail-Adresse ein.',
@@ -357,8 +355,16 @@ function anFail(msg, field, reason) {
   }
   try { err.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { try { err.scrollIntoView(); } catch (y) {} }
   if (window.soloFormError) window.soloFormError('brezplacna-analiza', reason);
+  if (window.soloPartialLead) {
+    var u = document.getElementById('anUrl'), em = document.getElementById('anEmail');
+    window.soloPartialLead({
+      form: 'brezplacna-analiza', reason: reason,
+      siteUrl: u ? u.value.trim() : '',
+      email: em && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()) ? em.value.trim() : ''
+    });
+  }
 }
-Array.prototype.forEach.call(['anUrl', 'anEmail', 'anConsent'], function (id) {
+Array.prototype.forEach.call(['anUrl', 'anEmail'], function (id) {
   var f = document.getElementById(id);
   if (!f) return;
   function clearInv() {
@@ -378,10 +384,8 @@ anFormEl.addEventListener('submit', function (e) {
   e.preventDefault();
   var urlEl = document.getElementById('anUrl');
   var emailEl = document.getElementById('anEmail');
-  var consEl = document.getElementById('anConsent');
   var url = urlEl.value.trim();
   var email = emailEl.value.trim();
-  var ok = consEl.checked;
   var btn = document.getElementById('anBtn');
   var err = document.getElementById('anErr');
   if (btn.disabled) return;
@@ -395,7 +399,6 @@ anFormEl.addEventListener('submit', function (e) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return anFail(D['form.errEmail'], emailEl, 'bad_email');
   }
-  if (!ok) return anFail(D['form.errConsent'], consEl, 'no_consent');
   var ep = (window.SOLO_CONFIG && SOLO_CONFIG.crm && SOLO_CONFIG.crm.endpoint) || '';
   if (!ep) { err.textContent = D['form.errSend']; err.hidden = false; if (window.soloFormError) window.soloFormError('brezplacna-analiza', 'send_failed'); return; }
   btn.disabled = true; btn.textContent = D['form.sending'];
@@ -423,7 +426,7 @@ anFormEl.addEventListener('submit', function (e) {
   });
 });
 </script>
-<script src="/assets/consent.js?v=20261211-formerr1" defer></script>
+<script src="/assets/consent.js?v=20261211-formerr2" defer></script>
 <script src="../assets/vendor/lenis.min.js?v=1.1.20" defer></script>
 <script src="../assets/motion.js?v=20261122" defer></script>
 <script src="../assets/side-rays.js?v=20261203" defer></script>

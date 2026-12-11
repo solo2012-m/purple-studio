@@ -34,6 +34,43 @@
     try { return sessionStorage.getItem('solo-ref') || ''; } catch (e) { return ''; }
   };
 
+  /* Nedokončana oddaja: ena vrstica na sejo in obrazec, nova poskusitev jo posodobi.
+     Pošlje se samo to, kar je obiskovalec sam vpisal; e-pošta le, če je kliknil gumb za oddajo. */
+  window.soloPartialLead = function (opts) {
+    opts = opts || {};
+    var cfg = window.SOLO_CONFIG || window.CONFIG || {};
+    var ep = (cfg.crm && cfg.crm.enabled && cfg.crm.endpoint) || (cfg.submit && cfg.submit.enabled && cfg.submit.endpoint) || '';
+    if (!ep || typeof window.soloSubmitLead !== 'function') return Promise.resolve(null);
+    var key = 'solo-partial-' + (opts.form || 'obrazec');
+    var rec = null;
+    try { rec = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { rec = null; }
+    if (!rec || !rec.id) rec = { id: 'part_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), attempts: 0 };
+    var now = Date.now();
+    /* Isti razlog v 3 sekundah: samo povečamo števec, brez nove zahteve. */
+    if (rec.reason === (opts.reason || '') && rec.at && now - rec.at < 3000) {
+      rec.attempts = (rec.attempts || 0) + 1;
+      rec.at = now;
+      try { sessionStorage.setItem(key, JSON.stringify(rec)); } catch (e) {}
+      return Promise.resolve(null);
+    }
+    rec.attempts = (rec.attempts || 0) + 1;
+    rec.reason = opts.reason || '';
+    rec.at = now;
+    try { sessionStorage.setItem(key, JSON.stringify(rec)); } catch (e) {}
+    var payload = {
+      id: rec.id, date: new Date().toISOString(),
+      type: opts.form || 'obrazec', form: opts.form || 'obrazec',
+      status: 'nepopolno', reason: opts.reason || 'unknown', attempts: rec.attempts,
+      siteUrl: opts.siteUrl || '',
+      page: location.pathname + location.search,
+      lang: (document.documentElement.lang || 'sl').slice(0, 2),
+      utm: window.soloUtm(), referrer: window.soloReferrer()
+    };
+    if (opts.email) payload.email = opts.email;
+    /* Napaka pri beleženju ne sme blokirati obrazca. */
+    return window.soloSubmitLead(ep, payload, 8000).catch(function () { return null; });
+  };
+
   window.soloSubmitLead = function (endpoint, payload, timeoutMs) {
     payload = payload || {};
     if (!payload.utm || !Object.keys(payload.utm).length) payload.utm = window.soloUtm();
