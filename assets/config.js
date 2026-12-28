@@ -32,6 +32,7 @@ window.SOLO_CONFIG = {
     create:  'pages/izdelava-spletnih-strani.html',
     improve: 'pages/izboljsanje-spletnih-strani.html',
     ai:      'pages/ai-avtomatizacija.html',
+    telefon: 'pages/ai-telefonski-asistent.html',
     ads:     'pages/reklama-in-promocija.html',
     analiza: 'pages/brezplacna-analiza.html'
   },
